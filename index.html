@@ -28,14 +28,14 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://iriscope-app.fr/#org","name":"IriScope","url":"https://iriscope-app.fr/","logo":"https://iriscope-app.fr/img/icone.png","email":"contact.iriscope@gmail.com"},
+{"@type":"Organization","@id":"https://iriscope-app.fr/#org","name":"IriScope","url":"https://iriscope-app.fr/","logo":"https://iriscope-app.fr/img/icone.png","email":"contact@iriscope-app.fr"},
 {"@type":"WebSite","@id":"https://iriscope-app.fr/#site","url":"https://iriscope-app.fr/","name":"Iriscope","inLanguage":"fr-FR","publisher":{"@id":"https://iriscope-app.fr/#org"}},
 {"@type":"SoftwareApplication","name":"Iriscope","applicationCategory":"LifestyleApplication","operatingSystem":"Android, Web","inLanguage":"fr-FR","description":"L'appli de votre coin : sorties, météo et vigilances, balades et infos pratiques près de chez vous, partout en France.","image":"https://iriscope-app.fr/img/apercu-logo-2.png","publisher":{"@id":"https://iriscope-app.fr/#org"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Iriscope est-elle gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Iriscope est gratuite pendant la phase de test. Son fonctionnement définitif n'est pas encore arrêté : il sera annoncé sur ce site avant la sortie sur Google Play."}},
 {"@type":"Question","name":"Iriscope existe-t-elle sur Android et sur iPhone ?","acceptedAnswer":{"@type":"Answer","text":"Iriscope est en phase de tests intensifs. Sa sortie est prévue pour les fêtes de fin d'année sur Google Play (Android) et fin janvier sur l'App Store (iPhone). En attendant, les premiers testeurs l'utilisent déjà sur les deux."}},
 {"@type":"Question","name":"Quelles villes sont couvertes ?","acceptedAnswer":{"@type":"Answer","text":"Toute la France métropolitaine. Vous choisissez une ou plusieurs zones (domicile, travail, vacances) et Iriscope s'occupe du reste."}},
-{"@type":"Question","name":"Mairie, salle, commerce, association : comment apparaître dans Iriscope ?","acceptedAnswer":{"@type":"Answer","text":"Votre programme y figure gratuitement. Écrivez à contact.iriscope@gmail.com ou consultez la page des professionnels : https://iriscope-app.fr/professionnels/"}}
+{"@type":"Question","name":"Mairie, salle, commerce, association : comment apparaître dans Iriscope ?","acceptedAnswer":{"@type":"Answer","text":"Votre programme y figure gratuitement. Écrivez à contact@iriscope-app.fr ou consultez la page des professionnels : https://iriscope-app.fr/professionnels/"}}
 ]}
 ]}
 </script>
@@ -463,7 +463,7 @@ footer a{font-weight:800}
       <p><b>Merci !</b> Votre message est prêt dans votre messagerie : il ne reste qu'à l'envoyer. Pas besoin d'attendre notre réponse pour découvrir l'appli.</p>
       <a class="btn" href="/commencer/" style="text-decoration:none">Essayer <span class="iri">Iri<span>S</span>cope</span> maintenant</a>
     </div>
-    <p style="margin:14px auto 0;font-size:15px">Ou écrivez-nous : <a href="mailto:contact.iriscope@gmail.com" style="font-weight:800">contact.iriscope@gmail.com</a></p>
+    <p style="margin:14px auto 0;font-size:15px">Ou écrivez-nous : <a href="mailto:contact@iriscope-app.fr" style="font-weight:800">contact@iriscope-app.fr</a></p>
   </div>
 </section>
 
@@ -471,16 +471,16 @@ footer a{font-weight:800}
 
 <footer>
   <div class="wrap">
-    <nav><a href="/professionnels/">Professionnels, mairies, associations</a><a href="/journal/">Où en est IriScope ?</a><a href="/mentions-legales.html">Mentions légales et confidentialité</a><a href="mailto:contact.iriscope@gmail.com">Contact</a></nav>
+    <nav><a href="/professionnels/">Professionnels, mairies, associations</a><a href="/journal/">Où en est IriScope ?</a><a href="/mentions-legales.html">Mentions légales et confidentialité</a><a href="mailto:contact@iriscope-app.fr">Contact</a></nav>
     © 2026 L'équipe <span class="iri">Iri<span>S</span>cope</span> · <span class="iri">Iri<span>S</span>cope</span> est en cours de développement et ses fonctions peuvent évoluer.
-    <p class="ver">Version en cours : 1.05.26, du 30 novembre 2026 · <a href="/journal/">où en est l'appli et ce qui arrive</a></p>
+    <p class="ver">Version en cours : 1.05.38, du 3 décembre 2026 · <a href="/journal/">où en est l'appli et ce qui arrive</a></p>
   </div>
 </footer>
 <script>
 document.getElementById('participer').addEventListener('submit',function(e){
   e.preventDefault();if(this._envoi)return;this._envoi=1;var moi=this;setTimeout(function(){moi._envoi=0;},4000);var f=e.target,p=f.prenom.value.trim(),c=f.commune.value.trim(),v=f.envies.value.trim();
   var corps='Bonjour,\n\nJe souhaite faire partie des premiers membres de la communauté IriScope.\n\nPrénom : '+p+'\nCommune : '+c+'\nTéléphone : '+f.tel.value+(v?'\n\nMes idées, mes envies :\n'+v:'')+'\n';
-  var l=document.createElement('a');l.href='mailto:contact.iriscope@gmail.com?subject='+encodeURIComponent('Je participe ('+c+')')+'&body='+encodeURIComponent(corps);l.style.display='none';document.body.appendChild(l);l.click();l.remove();document.getElementById('merci').hidden=false;
+  var l=document.createElement('a');l.href='mailto:contact@iriscope-app.fr?subject='+encodeURIComponent('Je participe ('+c+')')+'&body='+encodeURIComponent(corps);l.style.display='none';document.body.appendChild(l);l.click();l.remove();document.getElementById('merci').hidden=false;
 });
 document.getElementById('partager').addEventListener('click',function(){
   var t="J'apporte ma pierre à la communauté IriScope, l'appli des sorties et de la vie pratique près de chez soi. Et vous ?",u='https://iriscope-app.fr/';
