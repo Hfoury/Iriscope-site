@@ -207,6 +207,16 @@ details p{margin:0 0 14px;color:var(--muted)}
 .form small{font-weight:600;color:var(--muted)}
 .form input,.form textarea,.form select{font:600 16px/1.4 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
 .form input:focus,.form textarea:focus,.form select:focus{outline:3px solid rgba(13,139,230,.35);border-color:#0D8BE6}
+.champ{display:grid;gap:5px;position:relative}.champ>label{font-weight:800;font-size:15px}
+.sugg{list-style:none;margin:2px 0 0;padding:4px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.18);position:absolute;top:100%;left:0;right:0;z-index:5;text-align:left}
+.sugg li{padding:11px 12px;border-radius:9px;font-weight:700;font-size:16px;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px}.sugg li small{color:var(--muted);font-weight:700;white-space:nowrap}
+.sugg li[aria-selected=true],.sugg li:hover{background:var(--chip)}
+.envies{border:0;margin:0;padding:0;min-width:0}.envies legend{font-weight:800;font-size:15px;padding:0;margin-bottom:6px}
+.puces{display:grid;grid-template-columns:1fr 1fr;gap:8px}.puce{display:flex!important;position:relative;min-width:0}
+.puce input{position:absolute;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.puce span{flex:1;text-align:center;white-space:nowrap;padding:10px 4px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis}
+.puce input:checked+span{background:#F58426;border-color:#F58426;color:#152A38}
+.puce input:focus-visible+span{outline:3px solid rgba(13,139,230,.5)}
 .form .mini{font-size:13.5px;margin:0;text-align:center}
 .merci{max-width:440px;margin:18px auto 0;background:var(--note-bg);border-radius:16px;padding:16px}.merci p{color:var(--ink)!important;margin:0 0 12px!important}
 .os h3{margin:0 0 8px}.os .when{color:var(--ink);font-weight:800;margin:0 0 6px}.os .when b{color:var(--accent)}.os p{margin:0;color:var(--muted)}.os p b{color:var(--ink)}
@@ -455,8 +465,12 @@ footer a{font-weight:800}
       <label>Votre prénom<input name="prenom" autocomplete="given-name" required maxlength="40"></label>
       <label>Votre e-mail <small>(celui que vous utiliserez dans l'appli)</small><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
       <label>Votre téléphone<select name="tel"><option>Android</option><option>iPhone</option><option>Les deux</option></select></label>
-      <label>Votre commune<input name="commune" autocomplete="address-level2" required maxlength="60" placeholder="Ex. Annecy"></label>
-      <label><span>Vos idées, vos envies <small>(facultatif)</small></span><textarea name="envies" rows="3" maxlength="600" placeholder="Ce que vous aimeriez trouver près de chez vous"></textarea></label>
+      <div class="champ"><label for="f-commune">Votre commune</label>
+        <input id="f-commune" name="commune" autocomplete="off" autocapitalize="words" spellcheck="false" required maxlength="60" placeholder="Nom ou code postal" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="f-communes">
+        <ul id="f-communes" class="sugg" role="listbox" hidden></ul></div>
+      <fieldset class="envies"><legend>Ce qui vous intéresse</legend>
+        <div class="puces"><label class="puce"><input type="checkbox" name="gout" value="Sorties"><span>🎭 Sorties</span></label><label class="puce"><input type="checkbox" name="gout" value="Concerts"><span>🎵 Concerts</span></label><label class="puce"><input type="checkbox" name="gout" value="Cinéma"><span>🎬 Cinéma</span></label><label class="puce"><input type="checkbox" name="gout" value="Marchés"><span>🥕 Marchés</span></label><label class="puce"><input type="checkbox" name="gout" value="Météo"><span>🌦️ Météo</span></label><label class="puce"><input type="checkbox" name="gout" value="Marées"><span>🌊 Marées</span></label><label class="puce"><input type="checkbox" name="gout" value="Balades"><span>🥾 Balades</span></label><label class="puce"><input type="checkbox" name="gout" value="Recettes"><span>🍽️ Recettes</span></label><label class="puce"><input type="checkbox" name="gout" value="Jardin"><span>🌱 Jardin</span></label><label class="puce"><input type="checkbox" name="gout" value="Infos pratiques"><span>🧭 Pratique</span></label></div></fieldset>
+      <label><span>Autre chose ? <small>(facultatif)</small></span><input name="envies" maxlength="200" placeholder="Ex. les vide-greniers"></label>
       <button class="btn" type="submit">Je participe</button>
       <p class="mini">Votre prénom, votre e-mail, votre commune et vos idées sont gardés par l'équipe <span class="iri">Iri<span>S</span>cope</span> pour vous répondre et vous prévenir, jamais pour de la publicité ni la revente. <a href="/mentions-legales.html">Détails et suppression</a>.</p>
     </form>
@@ -488,7 +502,8 @@ function ouvrirMail(p,c,t,v){
 }
 document.getElementById('participer').addEventListener('submit',function(e){
   e.preventDefault();if(this._envoi)return;this._envoi=1;var moi=this,f=e.target,b=f.querySelector('button[type=submit]'),txt=b.textContent;
-  var p=f.prenom.value.trim(),m=f.email.value.trim(),c=f.commune.value.trim(),t=f.tel.value,v=f.envies.value.trim();
+  var p=f.prenom.value.trim(),m=f.email.value.trim(),c=f.commune.value.trim(),t=f.tel.value;
+  var g=[].slice.call(f.querySelectorAll('[name=gout]:checked')).map(function(x){return x.value;}),o=f.envies.value.trim(),v=g.join(', ')+(g.length&&o?' · ':'')+o;
   b.disabled=true;b.textContent='Envoi…';
   var fin=function(ok){
     moi._envoi=0;b.disabled=false;b.textContent=txt;
@@ -506,6 +521,36 @@ document.getElementById('participer').addEventListener('submit',function(e){
     })
     .catch(function(){clearTimeout(tm);fin(false);});
 });
+})();
+// Commune : propositions comme dans l'appli (noms officiels, geo.api.gouv.fr). Si le service ne répond pas, la saisie libre reste possible.
+(function(){
+  var inp=document.getElementById('f-commune'),ul=document.getElementById('f-communes'),tm=0,n=0,sel=-1,items=[];
+  function fermer(){ul.hidden=true;inp.setAttribute('aria-expanded','false');sel=-1;}
+  function choisir(i){if(!items[i])return;inp.value=items[i];fermer();}
+  function marquer(){[].forEach.call(ul.children,function(li,i){li.setAttribute('aria-selected',i===sel?'true':'false');});}
+  function montrer(l){
+    ul.innerHTML='';items=[];
+    l.forEach(function(c,i){var li=document.createElement('li'),d=c.codeDepartement||'',cp=(c.codesPostaux||[])[0]||'';
+      li.setAttribute('role','option');li.textContent=c.nom;var sm=document.createElement('small');sm.textContent=(cp?cp:'')+(d?' · '+d:'');li.appendChild(sm);
+      items.push(c.nom+(d?' ('+d+')':''));
+      li.addEventListener('mousedown',function(e){e.preventDefault();choisir(i);});ul.appendChild(li);});
+    ul.hidden=!l.length;inp.setAttribute('aria-expanded',l.length?'true':'false');sel=-1;
+  }
+  inp.addEventListener('input',function(){
+    clearTimeout(tm);var q=inp.value.trim();if(q.length<2){fermer();return;}
+    tm=setTimeout(function(){var moi=++n,cp=/^\d{5}$/.test(q);
+      if(/^\d+$/.test(q)&&!cp){fermer();return;}
+      fetch('https://geo.api.gouv.fr/communes?'+(cp?'codePostal=':'nom=')+encodeURIComponent(q)+'&fields=nom,codeDepartement,codesPostaux&boost=population&limit=6')
+        .then(function(r){return r.ok?r.json():[];}).then(function(l){if(moi===n&&document.activeElement===inp)montrer(l||[]);}).catch(function(){});
+    },220);
+  });
+  inp.addEventListener('keydown',function(e){
+    if(ul.hidden)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;marquer();}
+    else if(e.key==='Enter'&&sel>=0){e.preventDefault();choisir(sel);}
+    else if(e.key==='Escape')fermer();
+  });
+  inp.addEventListener('blur',function(){setTimeout(fermer,150);});
 })();
 document.getElementById('partager').addEventListener('click',function(){
   var t="J'apporte ma pierre à la communauté IriScope, l'appli des sorties et de la vie pratique près de chez soi. Et vous ?",u='https://iriscope-app.fr/';
