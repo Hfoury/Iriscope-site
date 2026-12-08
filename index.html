@@ -453,14 +453,16 @@ footer a{font-weight:800}
     <p class="founder">⭐ Les premiers testeurs deviennent <b>membres fondateurs</b> de la communauté <span class="iri">Iri<span>S</span>cope</span>.</p>
     <form id="participer" class="form">
       <label>Votre prénom<input name="prenom" autocomplete="given-name" required maxlength="40"></label>
+      <label>Votre e-mail <small>(celui que vous utiliserez dans l'appli)</small><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
       <label>Votre téléphone<select name="tel"><option>Android</option><option>iPhone</option><option>Les deux</option></select></label>
       <label>Votre commune<input name="commune" autocomplete="address-level2" required maxlength="60" placeholder="Ex. Annecy"></label>
       <label><span>Vos idées, vos envies <small>(facultatif)</small></span><textarea name="envies" rows="3" maxlength="600" placeholder="Ce que vous aimeriez trouver près de chez vous"></textarea></label>
       <button class="btn" type="submit">Je participe</button>
-      <p class="mini">Votre message s'ouvre dans votre messagerie : rien n'est enregistré sur ce site.</p>
+      <p class="mini">Votre prénom, votre e-mail, votre commune et vos idées sont gardés par l'équipe <span class="iri">Iri<span>S</span>cope</span> pour vous répondre et vous prévenir, jamais pour de la publicité ni la revente. <a href="/mentions-legales.html">Détails et suppression</a>.</p>
     </form>
     <div id="merci" class="merci" hidden>
-      <p><b>Merci !</b> Votre message est prêt dans votre messagerie : il ne reste qu'à l'envoyer. Pas besoin d'attendre notre réponse pour découvrir l'appli.</p>
+      <p id="merci-ok"><b>Merci !</b> Votre inscription est bien enregistrée. Pas besoin d'attendre notre réponse pour découvrir l'appli.</p>
+      <p id="merci-mail" hidden><b>Merci !</b> Votre message est prêt dans votre messagerie : il ne reste qu'à l'envoyer. Pas besoin d'attendre notre réponse pour découvrir l'appli.</p>
       <a class="btn" href="/commencer/" style="text-decoration:none">Essayer <span class="iri">Iri<span>S</span>cope</span> maintenant</a>
     </div>
     <p style="margin:14px auto 0;font-size:15px">Ou écrivez-nous : <a href="mailto:contact@iriscope-app.fr" style="font-weight:800">contact@iriscope-app.fr</a></p>
@@ -478,11 +480,33 @@ footer a{font-weight:800}
   </div>
 </footer>
 <script>
+(function(){
+var SB='https://xbkfaeagnegjmtjbxtbi.supabase.co',KEY='sb_publishable_ZL437s7XwfNfkxr7fSs73Q_f3obrU4e',NTFY='https://ntfy.sh/iriscope-inscrits-85dcbf7aab';
+function ouvrirMail(p,c,t,v){
+  var corps='Bonjour,\n\nJe souhaite faire partie des premiers membres de la communauté IriScope.\n\nPrénom : '+p+'\nCommune : '+c+'\nTéléphone : '+t+(v?'\n\nMes idées, mes envies :\n'+v:'')+'\n';
+  var l=document.createElement('a');l.href='mailto:contact@iriscope-app.fr?subject='+encodeURIComponent('Je participe ('+c+')')+'&body='+encodeURIComponent(corps);l.style.display='none';document.body.appendChild(l);l.click();l.remove();
+}
 document.getElementById('participer').addEventListener('submit',function(e){
-  e.preventDefault();if(this._envoi)return;this._envoi=1;var moi=this;setTimeout(function(){moi._envoi=0;},4000);var f=e.target,p=f.prenom.value.trim(),c=f.commune.value.trim(),v=f.envies.value.trim();
-  var corps='Bonjour,\n\nJe souhaite faire partie des premiers membres de la communauté IriScope.\n\nPrénom : '+p+'\nCommune : '+c+'\nTéléphone : '+f.tel.value+(v?'\n\nMes idées, mes envies :\n'+v:'')+'\n';
-  var l=document.createElement('a');l.href='mailto:contact@iriscope-app.fr?subject='+encodeURIComponent('Je participe ('+c+')')+'&body='+encodeURIComponent(corps);l.style.display='none';document.body.appendChild(l);l.click();l.remove();document.getElementById('merci').hidden=false;
+  e.preventDefault();if(this._envoi)return;this._envoi=1;var moi=this,f=e.target,b=f.querySelector('button[type=submit]'),txt=b.textContent;
+  var p=f.prenom.value.trim(),m=f.email.value.trim(),c=f.commune.value.trim(),t=f.tel.value,v=f.envies.value.trim();
+  b.disabled=true;b.textContent='Envoi…';
+  var fin=function(ok){
+    moi._envoi=0;b.disabled=false;b.textContent=txt;
+    document.getElementById('merci-ok').hidden=!ok;document.getElementById('merci-mail').hidden=ok;
+    document.getElementById('merci').hidden=false;
+    if(!ok)ouvrirMail(p,c,t,v);
+  };
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort();},9000);
+  fetch(SB+'/rest/v1/rpc/iri_inscription',{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({p_prenom:p,p_email:m,p_tel:t,p_commune:c,p_envies:v})})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(j){
+      clearTimeout(tm);var ok=!!(j&&j.ok);
+      if(ok){try{fetch(NTFY,{method:'POST',headers:{Title:'Je participe',Tags:'wave'},body:p+' · '+c+' · '+t+(v?' · '+v.slice(0,120):'')}).catch(function(){});}catch(x){}}
+      fin(ok);
+    })
+    .catch(function(){clearTimeout(tm);fin(false);});
 });
+})();
 document.getElementById('partager').addEventListener('click',function(){
   var t="J'apporte ma pierre à la communauté IriScope, l'appli des sorties et de la vie pratique près de chez soi. Et vous ?",u='https://iriscope-app.fr/';
   if(navigator.share){navigator.share({title:'IriScope',text:t,url:u}).catch(function(){});}
