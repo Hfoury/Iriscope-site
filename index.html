@@ -41,6 +41,7 @@
 </script>
 
 <style>
+a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-highlight-color:transparent}
 @font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:600 900;font-display:swap}
 :root{
   --navy:#14286B;--navy2:#0b1747;--accent:#F76B15;--green:#2B9A66;
@@ -80,6 +81,7 @@ h1 em{font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:
 .lead{font-size:18.5px;margin:0 0 22px;opacity:.95;max-width:32em}
 .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;font-weight:900;text-decoration:none;font-size:16.5px}
+.btn:active,.btn-ghost:active{opacity:.82}
 .btn-main{background:#fff;color:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .btn-soon{border:2px solid rgba(255,255,255,.9);color:#fff}
 .essai{margin:14px 0 0;font-size:14.5px;font-weight:700;opacity:.9}
