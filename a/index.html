@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouverture d'IriScope…</title>
+<meta name="description" content="Un proche vous partage quelque chose dans IriScope : sorties, groupes et listes de courses près de chez vous.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#14286B">
+<link rel="canonical" href="https://iriscope-app.fr/a/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="IriScope">
+<meta property="og:url" content="https://iriscope-app.fr/a/">
+<meta property="og:title" content="IriScope : ouvrez ce que l'on vous partage">
+<meta property="og:description" content="Sorties, groupes et listes de courses : touchez le lien pour l'ouvrir dans IriScope.">
+<meta property="og:image" content="https://iriscope-app.fr/img/apercu-logo-2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Renvoi côté navigateur : ?qv=… et #groupe-… / #courses-… passent intacts (une redirection serveur perdrait le #). */
+(function(){var l=location;l.replace('https://hfoury.github.io/iriscope/'+l.search+l.hash);})();
+</script>
+<style>
+@font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:600 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#101a40;color:#e8ecf5;font:600 17px/1.5 Nunito,system-ui,sans-serif;text-align:center}
+.bar{height:5px;background:linear-gradient(90deg,#E5484D,#F76B15,#F5BE00,#30A46C,#0D8BE6,#4C3FD6)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px}
+img{height:56px;margin-bottom:18px}p{margin:6px 0}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:18px;padding:12px 24px;border-radius:999px;background:#fff;color:#14286B;font-weight:900;font-size:17px;text-decoration:none}
+</style></head><body>
+<div class="bar"></div>
+<main>
+<img src="/img/logo-fonce.svg" alt="IriScope" width="214" height="56">
+<p>Ouverture d'IriScope…</p>
+<p id="s" style="color:#b3bcd4;font-size:15px">Si rien ne se passe, touchez le bouton.</p>
+<a class="btn" id="go" href="https://hfoury.github.io/iriscope/">Ouvrir IriScope</a>
+</main>
+<script>document.getElementById('go').href='https://hfoury.github.io/iriscope/'+location.search+location.hash;</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://hfoury.github.io/iriscope/"></noscript>
+</body></html>
