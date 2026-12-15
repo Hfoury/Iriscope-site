@@ -19,7 +19,7 @@ a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
 </style></head><body><div class="wrap">
 <p><a href="/">← Retour à l'accueil</a></p>
 <h1>Confidentialité de l'appli <span class="iri">Iri<span>S</span>cope</span></h1>
-<p>Dernière mise à jour : 28 novembre 2026. Cette page concerne l'appli <span class="iri">Iri<span>S</span>cope</span> sur Android et sur le web.</p>
+<p>Dernière mise à jour : 15 décembre 2026. Cette page concerne l'appli <span class="iri">Iri<span>S</span>cope</span> sur Android et sur le web.</p>
 
 <h2>En bref</h2>
 <div class="card"><ul style="margin:0;padding-left:20px">
@@ -27,6 +27,7 @@ a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
 <li>Vos réglages, vos zones, vos favoris et votre agenda restent sur votre téléphone.</li>
 <li>Votre position n'est jamais envoyée à nos serveurs.</li>
 <li>Ce que vous choisissez de partager (un avis, une photo, une idée, une sortie) est signé de votre seul prénom.</li>
+<li>Si vous posez une question à l'assistant « Demande à <span class="iri">Iri<span>S</span>cope</span> », elle est transmise à Anthropic, qui fournit le modèle d'intelligence artificielle. Nous ne gardons pas le texte de vos questions.</li>
 <li>Vous pouvez supprimer votre compte à tout moment : <a href="#supprimer">voir comment</a>.</li>
 </ul></div>
 
@@ -35,7 +36,7 @@ a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
 
 <h2>Votre compte</h2>
 <p>Pour créer un compte, nous demandons seulement votre adresse e-mail. Elle sert à vous envoyer un code de connexion et à retrouver votre compte, jamais à de la publicité. Si vous choisissez un mot de passe, il est gardé sous forme chiffrée : nous ne pouvons pas le lire.</p>
-<p>Le numéro du département de votre zone « Maison » est rangé avec votre compte, pour la carte de la communauté. Jamais votre ville, votre position ni votre nom. Vous pouvez le retirer à tout moment dans Réglages › Mon compte.</p>
+<p>Le numéro du département de votre zone « Maison » est rangé avec votre compte, pour la carte de la communauté. Jamais votre ville, votre position ni votre nom. Votre prénom n'y apparaît que si vous cochez la case prévue pour cela, décochée au départ. Vous pouvez le retirer à tout moment dans Réglages › L'appli › Mon compte.</p>
 <p>Une fois par jour au plus, votre compte note aussi la date de votre dernière ouverture de l'appli, sa version et le type d'appareil (Android, iPhone ou web). Cela nous sert à savoir combien de membres utilisent l'appli et quelles versions sont encore en service. Rien d'autre : ni position, ni ce que vous regardez.</p>
 <p>Les comptes sont hébergés par Supabase, dans l'Union européenne (Irlande). Les e-mails de connexion sont envoyés par Brevo (France).</p>
 
@@ -56,14 +57,26 @@ a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
 <p>Les textes et les photos sont contrôlés avant d'être montrés (numéros de téléphone, liens, insultes, images inadaptées). Chaque membre peut signaler un contenu : il est masqué après plusieurs signalements, et l'équipe peut le retirer. Vous pouvez retirer vos propres envois depuis l'appli.</p>
 <p>Ces envois transitent par le service ntfy.sh, qui les garde 12 heures au plus, puis sont rangés dans un espace public hébergé par GitHub (États-Unis).</p>
 
-<h2>Appareil photo, photos et notifications</h2>
-<p>L'appareil photo et vos photos ne sont utilisés que lorsque vous choisissez d'ajouter une photo ou de lire un QR code. Les notifications servent à vous prévenir des vigilances, de vos rappels et des nouveautés que vous avez demandés ; vous les réglez dans l'appli.</p>
+<h2>L'assistant « Demande à <span class="iri">Iri<span>S</span>cope</span> »</h2>
+<p>L'assistant ne s'utilise que si vous lui posez une question, ou si vous lui confiez une annonce de sortie à lire. Il faut être connecté à votre compte.</p>
+<p>Ce qui est envoyé : votre question, le nom de votre zone et des communes voisines, et une courte liste de ce que l'appli a trouvé pour y répondre (sorties, lieux, rubriques). Si votre question parle de repas, les régimes, allergies et goûts que vous avez réglés dans l'appli sont joints, pour que l'assistant les respecte. Si vous partagez une annonce, son texte, son lien ou son image est envoyé pour en tirer la date, le lieu et le titre. Jamais votre adresse e-mail ni votre position exacte.</p>
+<p>Ces éléments passent par notre serveur, hébergé par Supabase dans l'Union européenne (Irlande), puis sont transmis à Anthropic (États-Unis), qui fournit le modèle d'intelligence artificielle. Si vous le demandez, l'assistant peut aussi chercher sur le web. Selon ses conditions, Anthropic n'utilise pas ces échanges pour entraîner ses modèles et les efface sous 30 jours, sauf s'ils sont signalés pour un usage abusif.</p>
+<p>De notre côté, nous ne gardons pas le texte de vos questions ni des réponses. Votre compte note seulement le nombre de questions posées et leur coût, pour tenir le nombre de questions de chacun.</p>
+
+<h2>Écrire à l'équipe</h2>
+<p>Les messages que vous envoyez par « Écrire à l'équipe » sont privés : ils sont rangés avec votre compte chez Supabase (Union européenne, Irlande), et seuls vous et l'équipe peuvent les lire. Ils ne sont jamais publiés.</p>
+
+<h2>Appareil photo, photos, micro, agenda et notifications</h2>
+<p><strong>Appareil photo et photos :</strong> utilisés seulement quand vous choisissez d'ajouter une photo, de lire un QR code ou de photographier une liste de courses. Le texte d'une liste en photo est lu sur votre téléphone même : l'image n'est envoyée nulle part.</p>
+<p><strong>Micro :</strong> utilisé seulement quand vous touchez le bouton du micro, pour dicter. La dictée passe par la reconnaissance vocale de votre téléphone (sur Android, le service de Google), qui peut passer par Internet. <span class="iri">Iri<span>S</span>cope</span> ne garde pas d'enregistrement.</p>
+<p><strong>Agenda du téléphone :</strong> seulement si vous l'activez, les sorties où vous dites « J'y vais » sont ajoutées à l'agenda que vous choisissez, et retirées si vous changez d'avis. L'appli lit la liste de vos agendas pour vous laisser choisir, jamais vos rendez-vous.</p>
+<p><strong>Notifications :</strong> elles servent à vous prévenir des vigilances, de vos rappels et des nouveautés que vous avez demandées ; vous les réglez dans l'appli.</p>
 
 <h2>Ce que nous ne faisons pas</h2>
 <ul>
 <li>Pas de mesure d'audience par un tiers.</li>
 <li>Pas de vente ni de location de vos données.</li>
-<li>Pas de lecture de vos contacts, de vos messages ni de votre agenda personnel.</li>
+<li>Pas de lecture de vos contacts, de vos messages ni des rendez-vous de votre agenda.</li>
 </ul>
 
 <h2>Enfants</h2>
@@ -73,12 +86,14 @@ a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
 <ul>
 <li>Votre compte : tant que vous le gardez. Il est effacé sous 30 jours au plus après votre demande de suppression.</li>
 <li>Vos envois en transit : 12 heures au plus.</li>
+<li>Vos questions à l'assistant : nous n'en gardons que le nombre et le coût. Anthropic efface les échanges sous 30 jours.</li>
+<li>Vos messages « Écrire à l'équipe » : tant que votre compte existe, ou jusqu'à ce que vous demandiez leur effacement.</li>
 <li>Vos avis, photos, idées et sorties publiés : jusqu'à ce que vous les retiriez, ou que la sortie concernée soit passée.</li>
 </ul>
 
 <h2 id="supprimer">Supprimer votre compte et vos données</h2>
 <div class="card">
-<p style="margin-top:0"><strong>Depuis l'appli :</strong> Réglages, puis « Mon compte », puis « Supprimer mon compte ». Votre téléphone est vidé et déconnecté aussitôt, et votre département est retiré de la carte. Le compte lui-même (adresse e-mail et informations attachées) est effacé sous 30 jours au plus.</p>
+<p style="margin-top:0"><strong>Depuis l'appli :</strong> Réglages, puis « L'appli », puis « Mon compte », puis « Supprimer mon compte ». Votre téléphone est vidé et déconnecté aussitôt, et votre département est retiré de la carte. Le compte lui-même (adresse e-mail et informations attachées) est effacé sous 30 jours au plus.</p>
 <p><strong>Sans l'appli :</strong> écrivez à <a href="mailto:contact@iriscope-app.fr?subject=Suppression%20de%20mon%20compte%20IriScope">contact@iriscope-app.fr</a> depuis l'adresse e-mail de votre compte, avec pour objet « Suppression de mon compte ». Nous l'effaçons sous 30 jours au plus et vous le confirmons.</p>
 <p style="margin-bottom:0">Vous pouvez aussi nous demander de retirer un avis, une photo, une idée ou une sortie que vous avez publiés. Ce qui est gardé sur votre téléphone s'efface en désinstallant l'appli.</p>
 </div>
