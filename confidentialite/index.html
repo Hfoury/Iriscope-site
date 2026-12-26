@@ -31,7 +31,7 @@ main a{color:var(--h);font-weight:800}p,li{color:var(--ink)}
 <h1>Confidentialité de l'appli <span class="iri">Iri<span>S</span>cope</span></h1>
 </div></header>
 <main class="wrap">
-<p>Dernière mise à jour&nbsp;: 15 décembre 2026. Cette page concerne l'appli <span class="iri">Iri<span>S</span>cope</span> sur Android et sur le web.</p>
+<p>Dernière mise à jour&nbsp;: 26 décembre 2026. Cette page concerne l'appli <span class="iri">Iri<span>S</span>cope</span> sur Android et sur le web.</p>
 
 <h2>En bref</h2>
 <div class="card"><ul style="margin:0;padding-left:20px">
@@ -40,6 +40,7 @@ main a{color:var(--h);font-weight:800}p,li{color:var(--ink)}
 <li>Ta position n'est jamais envoyée à nos serveurs.</li>
 <li>Ce que tu choisis de partager (un avis, une photo, une idée, une sortie) est signé de ton seul prénom.</li>
 <li>Si tu poses une question à l'assistant «&nbsp;Demande à <span class="iri">Iri<span>S</span>cope</span>&nbsp;», elle est transmise à Anthropic, qui fournit le modèle d'intelligence artificielle. Nous ne gardons pas le texte de tes questions.</li>
+<li>Si tu prends ton frigo en photo pour trouver un repas, la photo est transmise à Anthropic, qui y lit les aliments. Nous ne la gardons pas.</li>
 <li>Tu peux supprimer ton compte à tout moment&nbsp;: <a href="#supprimer">voir comment</a>.</li>
 </ul></div>
 
@@ -74,12 +75,21 @@ main a{color:var(--h);font-weight:800}p,li{color:var(--ink)}
 <p>Ce qui est envoyé&nbsp;: ta question, le nom de ta zone et des communes voisines, et une courte liste de ce que l'appli a trouvé pour y répondre (sorties, lieux, rubriques). Si ta question parle de repas, les régimes, allergies et goûts que tu as réglés dans l'appli sont joints, pour que l'assistant les respecte. Si tu partages une annonce, son texte, son lien ou son image est envoyé pour en tirer la date, le lieu et le titre. Jamais ton adresse e-mail ni ta position exacte.</p>
 <p>Ces éléments passent par notre serveur, hébergé par Supabase dans l'Union européenne (Irlande), puis sont transmis à Anthropic (États-Unis), qui fournit le modèle d'intelligence artificielle. Si tu le demandes, l'assistant peut aussi chercher sur le web. Selon ses conditions, Anthropic n'utilise pas ces échanges pour entraîner ses modèles et les efface sous 30 jours, sauf s'ils sont signalés pour un usage abusif.</p>
 <p>De notre côté, nous ne gardons pas le texte de tes questions ni des réponses. Ton compte note seulement le nombre de questions posées et leur coût, pour tenir le nombre de questions de chacun.</p>
+<p><strong>La photo du frigo.</strong> Dans «&nbsp;Le repas du soir avec ce que j'ai&nbsp;», tu peux prendre ton frigo ou ton placard en photo (trois photos au plus). Ces photos suivent le même chemin que tes questions&nbsp;: notre serveur, puis Anthropic, qui ne fait que nommer les aliments qu'il y voit. Nous ne gardons pas les photos. Le choix des repas se fait ensuite sur ton téléphone&nbsp;: les prénoms, les goûts, les régimes et les allergies de ton foyer ne partent pas. Tu peux aussi taper tes produits&nbsp;: dans ce cas, rien n'est envoyé.</p>
+
+<h2>«&nbsp;Qui emmène qui&nbsp;?&nbsp;»</h2>
+<p>Quand tu proposes un trajet (un match, un concert, des courses à rapporter), l'appli crée un lien que tu envoies toi-même à tes proches. Ce qui s'affiche derrière ce lien est rangé sur notre serveur, hébergé par Supabase dans l'Union européenne (Irlande)&nbsp;: le titre, le lieu, le jour, l'heure, les prénoms, les places et, pour des courses, ce que chacun demande. Aucun compte, aucune adresse, aucun numéro de téléphone, aucune position.</p>
+<p>Tes proches répondent sur une page web, sans compte ni appli&nbsp;: ils donnent seulement un prénom et leur réponse. Seules les personnes qui ont le lien peuvent lire le trajet. Tout est effacé 7 jours après le trajet (30 jours après sa création s'il n'a pas de date), ou tout de suite si la personne qui l'a proposé le supprime.</p>
+
+<h2>Aidant et aidé</h2>
+<p>Deux téléphones se relient par cinq mots, que la personne aidée donne à la personne qui l'aide. La personne aidée choisit ce qu'elle partage, une chose à la fois&nbsp;: ses courses, son humeur du jour, ses médicaments, ses rendez-vous. Rien n'est partagé tant qu'elle ne l'a pas choisi, et elle peut tout couper d'un geste.</p>
+<p>Ce qui est partagé est chiffré sur le téléphone avant de partir. La clé est tirée des cinq mots et ne quitte jamais les deux téléphones&nbsp;: notre serveur, hébergé par Supabase dans l'Union européenne (Irlande), ne garde qu'un texte illisible, que ni l'équipe ni personne d'autre ne peut lire. Aucun compte, aucune adresse, aucun numéro, aucune position. Tout est effacé dès que l'une des deux personnes retire le lien, et au plus tard après 60 jours sans nouvelle.</p>
 
 <h2>Écrire à l'équipe</h2>
 <p>Les messages que tu envoies par «&nbsp;Écrire à l'équipe&nbsp;» sont privés&nbsp;: ils sont rangés avec ton compte chez Supabase (Union européenne, Irlande), et personne d'autre que toi et l'équipe ne peut les lire. Ils ne sont jamais publiés.</p>
 
 <h2>Appareil photo, photos, micro, agenda et notifications</h2>
-<p><strong>Appareil photo et photos&nbsp;:</strong> utilisés seulement quand tu choisis d'ajouter une photo, de lire un QR code ou de photographier une liste de courses. Le texte d'une liste en photo est lu sur ton téléphone même&nbsp;: l'image n'est envoyée nulle part.</p>
+<p><strong>Appareil photo et photos&nbsp;:</strong> utilisés seulement quand tu choisis d'ajouter une photo, de lire un QR code ou de photographier une liste de courses. Le texte d'une liste en photo est lu sur ton téléphone même&nbsp;: l'image n'est envoyée nulle part. La photo du frigo, elle, est lue par l'assistant&nbsp;: voir plus haut.</p>
 <p><strong>Micro&nbsp;:</strong> utilisé seulement quand tu touches le bouton du micro, pour dicter. La dictée passe par la reconnaissance vocale de ton téléphone (sur Android, le service de Google), qui peut passer par Internet. <span class="iri">Iri<span>S</span>cope</span> ne garde pas d'enregistrement.</p>
 <p><strong>Agenda du téléphone&nbsp;:</strong> seulement si tu l'actives, les sorties où tu dis «&nbsp;J'y vais&nbsp;» sont ajoutées à l'agenda que tu choisis, et retirées si tu changes d'avis. L'appli lit la liste de tes agendas pour te laisser choisir, jamais tes rendez-vous.</p>
 <p><strong>Notifications&nbsp;:</strong> elles servent à te prévenir des vigilances, de tes rappels et des nouveautés que tu as demandées&nbsp;; tu les règles dans l'appli.</p>
@@ -99,6 +109,9 @@ main a{color:var(--h);font-weight:800}p,li{color:var(--ink)}
 <li>Ton compte&nbsp;: tant que tu le gardes. Il est effacé sous 30 jours au plus après ta demande de suppression.</li>
 <li>Tes envois en transit&nbsp;: 12 heures au plus.</li>
 <li>Tes questions à l'assistant&nbsp;: nous n'en gardons que le nombre et le coût. Anthropic efface les échanges sous 30 jours.</li>
+<li>Tes photos du frigo&nbsp;: nous ne les gardons pas. Anthropic les efface sous 30 jours.</li>
+<li>Un trajet «&nbsp;Qui emmène qui&nbsp;?&nbsp;»&nbsp;: 7 jours après le trajet.</li>
+<li>Un lien «&nbsp;Aidant et aidé&nbsp;»&nbsp;: jusqu'à ce que l'une des deux personnes le retire, et 60 jours au plus sans nouvelle.</li>
 <li>Tes messages «&nbsp;Écrire à l'équipe&nbsp;»&nbsp;: tant que ton compte existe, ou jusqu'à ce que tu demandes leur effacement.</li>
 <li>Tes avis, photos, idées et sorties publiés&nbsp;: jusqu'à ce que tu les retires, ou que la sortie concernée soit passée.</li>
 </ul>
