@@ -91,9 +91,6 @@ h1 em{font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:
 .stage{position:relative;justify-self:center;width:300px;height:430px;margin-top:6px}
 .stage::before{content:"";position:absolute;left:50%;top:26px;width:440px;height:440px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,0) 0 60%,rgba(229,72,77,.9) 60.5% 62.5%,rgba(247,107,21,.9) 63% 65%,rgba(245,190,0,.9) 65.5% 67.5%,rgba(48,164,108,.9) 68% 70%,rgba(13,139,230,.9) 70.5% 72.5%,rgba(76,63,214,.9) 73% 75%,rgba(0,0,0,0) 75.5%)}
 .stage .phone{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:236px;height:470px;aspect-ratio:auto}
-.float{position:absolute;z-index:2;background:#fff;color:#1d2433;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.3);display:flex;gap:7px;align-items:center;white-space:nowrap}
-.float small{display:block;font-weight:700;color:#566074;font-size:11.5px}
-.f1{left:-4px;top:0}.f2{right:-24px;top:334px}
 .phone{width:240px;aspect-ratio:390/844;border-radius:30px;overflow:hidden;border:7px solid #0a1330;background:#0a1330;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 @media (min-width:800px){
   .hero-grid{grid-template-columns:1.2fr .8fr;gap:30px}
@@ -125,9 +122,6 @@ h2{color:var(--h2);font-size:clamp(25px,6vw,34px);font-weight:900;line-height:1.
 .steps li::before{content:counter(st);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--c,#0D8BE6)}
 .steps li:nth-child(1){--c:#E5484D}.steps li:nth-child(2){--c:#30A46C}.steps li:nth-child(3){--c:#4C3FD6}
 .steps b{display:block;font-weight:900}.steps span{color:var(--muted);font-size:15.5px}
-.s-pick{background:var(--sc);border:1.5px solid #F5BE00;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
-.s-pick .s-ev{border:0;padding:2px 0}.s-pick .s-ev em{text-transform:none;letter-spacing:0;font-size:8.5px;color:#2B9A66}
-.s-more{text-align:center;font-weight:800;font-size:9.5px;color:#0D6EE6;border-top:1px solid var(--sl);padding-top:6px}
 @media (min-width:800px){.you{grid-template-columns:1.25fr .75fr;align-items:center;padding:32px}}
 @media (min-width:800px){.day{padding:32px}}
 /* Ruban d'écrans */
@@ -138,34 +132,19 @@ h2{color:var(--h2);font-size:clamp(25px,6vw,34px);font-weight:900;line-height:1.
 .ribbon figcaption{margin-top:10px;font-weight:800;font-size:15.5px}
 @media (min-width:760px){.ribbon{justify-content:center;overflow:visible;gap:28px}}
 /* Écrans illustrés */
-.scr{--sb:#f3f5fb;--sc:#fff;--si:#1d2433;--sm:#667089;--sl:#e3e8f2;height:100%;display:flex;flex-direction:column;background:var(--sb);color:var(--si);font-size:11px;line-height:1.3;text-align:left}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scr{--sb:#0f1838;--sc:#1b2752;--si:#e8ecf5;--sm:#a6b0c8;--sl:#2c3968}}
-:root[data-theme="dark"] .scr{--sb:#0f1838;--sc:#1b2752;--si:#e8ecf5;--sm:#a6b0c8;--sl:#2c3968}
-.s-top{background:#14286B;color:#fff;padding:14px 12px 12px;border-bottom:3px solid #0D8BE6}
-.s-top small{display:block;color:#ffb27a;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:8.5px}
-.s-top b{font-size:17px}
-.s-body{flex:1;padding:9px 8px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
-.s-meteo{background:var(--sc);border:1px solid var(--sl);border-radius:11px;padding:8px 9px;display:flex;gap:9px;align-items:center;color:var(--sm);font-size:10px}
-.s-meteo .big{font-size:19px;font-weight:800;color:var(--si);white-space:nowrap}
-.s-vig{background:#fdf6d3;color:#5b4a00;border:1px solid #f0cf3c;border-radius:11px;padding:7px 9px;display:flex;gap:7px;align-items:center;font-size:10px}
-.s-h{font-weight:800;font-size:11.5px;margin-top:2px}
-.s-ev{background:var(--sc);border:1px solid var(--sl);border-radius:11px;padding:7px;display:flex;gap:8px;align-items:center}
-.s-ev i{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:17px}
-.s-ev span{display:flex;flex-direction:column;min-width:0}
-.s-ev em{font-style:normal;text-transform:uppercase;font-weight:800;font-size:7.5px;letter-spacing:.07em;color:#c2410c}
-.s-ev b{font-size:11.5px}
-.s-ev small,.s-walk small{color:var(--sm);font-size:9.5px}
-.s-tabs,.s-chips{display:flex;gap:5px;flex-wrap:wrap}
-.s-tabs span,.s-chips span{background:var(--sc);border:1px solid var(--sl);border-radius:999px;padding:4px 7px;font-weight:700;font-size:9px;white-space:nowrap}
-.s-tabs,.s-chips{flex-wrap:nowrap!important;overflow:hidden}
-.s-tabs .on,.s-chips .on{background:#14286B;color:#fff;border-color:#14286B}
-.s-walk{background:var(--sc);border:1px solid var(--sl);border-left:5px solid var(--c);border-radius:9px;padding:7px 9px;display:flex;flex-direction:column}
-.s-walk b{font-size:11.5px}.s-walk em{font-style:normal;font-weight:800;color:#2B9A66}
-.s-search{background:var(--sc);border:1.5px solid #14286B;border-radius:10px;padding:7px 9px;font-size:11.5px}
-.s-hint{color:#2B9A66;font-weight:700;font-size:10px}
-.s-nav{background:#14286B;color:#fff;display:flex;justify-content:space-around;padding:8px 4px 10px;font-weight:700;font-size:9px;border-top:3px solid #F76B15}
-.s-nav span{padding:5px 7px;border-radius:9px;opacity:.85}
-.s-nav .on{background:#0D6EE6;opacity:1}
+/* Vrais écrans de l'appli (captures) */
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.stage .phone{height:auto;aspect-ratio:390/844}
+.ribbon figcaption{width:214px}
+.ribbon figcaption b{display:block;font-weight:900}
+.ribbon figcaption a{color:inherit}
+.ribbon figcaption span{display:block;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.35;margin-top:2px}
+@media (min-width:760px){.ribbon{flex-wrap:wrap;max-width:720px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}.glisse{text-align:center}.glisse i{display:none}}
+@media (min-width:1040px){.ribbon{flex-wrap:nowrap;max-width:none;gap:14px}.ribbon .phone,.ribbon figcaption{width:150px}.ribbon .phone{border-width:5px;border-radius:22px}.ribbon figcaption span{font-size:13.5px}}
+.glisse{color:var(--muted);font-size:14px;margin:0 0 18px}.glisse i{font-style:normal}
+.free h3{margin:0;font-size:20px;font-weight:900;color:#fff}
+.share.deux{display:grid;gap:10px;max-width:360px;margin-left:auto;margin-right:auto}.share.deux .btn{width:100%;justify-content:center}
+.bricks.grille li{display:grid;place-items:center;text-align:center;min-height:56px;padding:8px 10px}
 /* Divers */
 .chips span{background:var(--chip);border-radius:22px;padding:6px 8px;font-size:15px;font-weight:800;line-height:1.2}
 .chips .more{background:#fff;color:#14286B}
@@ -251,22 +230,7 @@ details p{margin:0 0 14px;color:var(--muted)}
         <ul class="ticks"><li>Ta ville et tes lieux de vacances</li><li>Pour toute la famille</li></ul>
       </div>
       <div class="stage">
-        <div class="float f1" aria-hidden="true">⛅<span>9° à Lyon<small>Éclaircies</small></span></div>
-        <div class="float f2" aria-hidden="true">🎷<span>Ce soir<small>Concert à 2 km</small></span></div>
-        <div class="phone"><div class="scr" role="img" aria-label="Exemple d'écran : le résumé du matin à Lyon, avec la météo et les sorties du jour">
-          <div class="s-top"><small>Ce matin</small><b>Bonjour Lyon</b></div>
-          <div class="s-body">
-            <div class="s-meteo"><span class="big">⛅ 9°</span><span>Éclaircies, 12° cet après-midi<br>Pluie faible vers 18h</span></div>
-            <div class="s-vig">⚠️ <span><b>Vigilance jaune vent</b><br>Rhône · jusqu'à 20h</span></div>
-            <div class="s-h">Aujourd'hui près de chez toi</div>
-            <div class="s-ev"><i style="background:#F76B15">🎄</i><span><em>Marché</em><b>Marché de Noël</b><small>Place Carnot · 1 km</small></span></div>
-            <div class="s-ev"><i style="background:#9B4CC4">🎷</i><span><em>Concert</em><b>Soirée jazz</b><small>20h30 · 2 km</small></span></div>
-            <div class="s-ev"><i style="background:#2B9A66">🎨</i><span><em>Exposition</em><b>Photographes d'ici</b><small>Jusqu'à dimanche · 3 km</small></span></div>
-            <div class="s-ev"><i style="background:#0D8BE6">🎬</i><span><em>Cinéma</em><b>Ciné-goûter</b><small>16h · 2 km</small></span></div>
-          </div>
-          <div class="s-nav"><span class="on">Accueil</span><span>Carte</span><span>Sorties</span><span>Explorer</span></div>
-        </div>
-        </div>
+        <div class="phone"><img src="/img/ecrans/accueil.webp" width="540" height="1170" alt="L'accueil d'IriScope : la météo du jour, les sorties à venir et les raccourcis du quotidien" fetchpriority="high"></div>
       </div>
     </div>
   </div>
@@ -274,157 +238,79 @@ details p{margin:0 0 14px;color:var(--muted)}
 
 <main class="wrap">
 
-<section aria-labelledby="respect">
-  <h2 id="respect">Ce que tu fais dans <span class="iri">Iri<span>S</span>cope</span> t'appartient</h2>
-  <div class="grid">
-    <div class="card"><h3>🔒 Tes données restent chez toi</h3><p>L'essentiel de tes données reste sur ton téléphone ou ton ordinateur. Pas de publicité, pas de pistage, pas de revente de données.</p></div>
-    <div class="card"><h3>🤝 Une communauté derrière l'appli</h3><p>Des gens du coin qui partagent, s'entraident et font vivre leur territoire, avec bienveillance. Parce qu'une appli utile, c'est bien. Une appli utile qui te respecte et qui rapproche les gens, c'est mieux.</p></div>
-  </div>
-</section>
-
 <section aria-labelledby="quoi">
   <h2 id="quoi">Ce qu'<span class="iri">Iri<span>S</span>cope</span> fait pour toi</h2>
-  <p class="sub">Tu choisis tes zones (maison, travail, vacances), <span class="iri">Iri<span>S</span>cope</span> s'occupe du reste, du café du matin à la sortie du soir.</p>
-  <div class="grid g3">
-    <div class="card feat"><span class="ico" style="--c:#fde3e4">🎭</span><div><h3>Les sorties du coin</h3><p>Concerts, spectacles, cinéma, marchés, brocantes, expositions et ateliers, triés par jour et par distance.</p><em class="hr">20h · un concert à deux pas</em></div></div>
-    <div class="card feat"><span class="ico" style="--c:#ffe6d3">⛅</span><div><h3>Météo et vigilances</h3><p>Le temps de la journée et les alertes officielles (orages, crues, vent) pour chacune de tes zones.</p><em class="hr">7h · le résumé du matin</em></div></div>
-    <div class="card feat"><span class="ico" style="--c:#fdf1c2">🥾</span><div><h3>Prendre l'air</h3><p>Balades, randonnées et sorties à vélo, en ville, à la campagne, à la mer ou à la montagne.</p><em class="hr">Dimanche · une balade en famille</em></div></div>
-    <div class="card feat"><span class="ico" style="--c:#d6f1e3">🧭</span><div><h3>Explorer en 10 univers</h3><p>Sortir, Manger, Bouger, Nature, Mer et plage, Ciel et météo… toutes les rubriques rangées par couleur, avec l'itinéraire en un geste.</p><em class="hr">12h · le marché à 800 m</em></div></div>
-    <div class="card feat"><span class="ico" style="--c:#d5ebfc">🔎</span><div><h3>Une recherche qui comprend</h3><p>Tape «&nbsp;brocante&nbsp;» ou «&nbsp;marché&nbsp;», même avec une faute&nbsp;: <span class="iri">Iri<span>S</span>cope</span> trouve quand même.</p></div></div>
-    <div class="card feat"><span class="ico" style="--c:#e2dffb">🔊</span><div><h3>Lecture à voix haute</h3><p>Écoute le résumé du jour sans lire l'écran, pratique le matin ou en voiture.</p></div></div>
-  </div>
-</section>
-
-<section aria-labelledby="pourvous">
-  <div class="day you">
-    <div>
-      <h2 id="pourvous"><span class="iri">Iri<span>S</span>cope</span> s'adapte à toi</h2>
-      <p class="sub">Moins à chercher, moins à retenir, plus de temps pour toi.</p>
-      <ol class="steps">
-        <li><div><b>Ton prénom et ta ville</b><span>Trois écrans au premier lancement, et l'appli te ressemble.</span></div></li>
-        <li><div><b>Ce qui t'intéresse</b><span>Concerts, marchés, balades, cinéma&nbsp;: tu touches ce qui te plaît.</span></div></li>
-        <li><div><b>«&nbsp;Choisi pour toi&nbsp;»</b><span>Trois sorties proches, avec la distance et la raison du choix.</span></div></li>
-      </ol>
-    </div>
-    <div class="phone"><div class="scr" role="img" aria-label="Exemple d'écran : trois sorties choisies selon tes goûts autour de Toulouse">
-      <div class="s-top"><small>Ce matin</small><b>Bonjour Camille</b></div>
-      <div class="s-body">
-        <div class="s-chips"><span class="on">🎷 Concerts</span><span class="on">🧺 Marchés</span><span>🥾 Balades</span></div>
-        <div class="s-pick">
-          <div class="s-h">⭐ Choisi pour toi</div>
-          <div class="s-ev"><i style="background:#9B4CC4">🎷</i><span><b>Soirée jazz manouche</b><small>Ce soir · à 2 km</small><em>Parce que tu aimes&nbsp;: Concerts</em></span></div>
-          <div class="s-ev"><i style="background:#F76B15">🧺</i><span><b>Marché des producteurs</b><small>Samedi · à 4 km</small><em>Parce que tu aimes&nbsp;: Marchés</em></span></div>
-          <div class="s-ev"><i style="background:#2B9A66">🎨</i><span><b>Atelier aquarelle</b><small>Dimanche · à 6 km</small><em>Parce que tu aimes&nbsp;: Ateliers</em></span></div>
-          <div class="s-more">Et si on allait un peu plus loin&nbsp;?</div>
-        </div>
-      </div>
-      <div class="s-nav"><span class="on">Accueil</span><span>Carte</span><span>Sorties</span><span>Explorer</span></div>
-    </div></div>
-  </div>
-</section>
-
-<section aria-labelledby="ecrans">
-  <h2 id="ecrans">Un aperçu de l'appli</h2>
-  <p class="sub">À Lyon, Bordeaux, Annecy, Lille ou dans ton village&nbsp;: la même appli, réglée sur ton coin.</p>
+  <p class="sub">Tu choisis tes zones (maison, travail, vacances) et ce qui t'intéresse&nbsp;: <span class="iri">Iri<span>S</span>cope</span> s'occupe du reste, du café du matin à la sortie du soir.</p>
   <div class="ribbon">
     <figure>
-      <div class="phone"><div class="scr" role="img" aria-label="Exemple d'écran : les sorties autour de Bordeaux">
-        <div class="s-top"><small>Dans mes zones</small><b>Sorties</b></div>
-        <div class="s-body">
-          <div class="s-tabs"><span class="on">En cours 12</span><span>À venir 86</span><span>★ 3</span></div>
-          <div class="s-ev"><i style="background:#E5484D">🎭</i><span><em>Spectacle</em><b>Théâtre en famille</b><small>Bordeaux · 15h · 2 km</small></span></div>
-          <div class="s-ev"><i style="background:#0D8BE6">🎬</i><span><em>Cinéma</em><b>Ciné-goûter</b><small>Pessac · 16h · 6 km</small></span></div>
-          <div class="s-ev"><i style="background:#F5BE00">🧺</i><span><em>Brocante</em><b>Vide-grenier du quartier</b><small>Mérignac · dimanche · 8 km</small></span></div>
-          <div class="s-ev"><i style="background:#2B9A66">🛠️</i><span><em>Atelier</em><b>Réparer son vélo</b><small>Talence · samedi · 5 km</small></span></div>
-        </div>
-        <div class="s-nav"><span>Accueil</span><span>Carte</span><span class="on">Sorties</span><span>Explorer</span></div>
-      </div></div>
-      <figcaption>Les sorties</figcaption>
+      <div class="phone"><img src="/img/ecrans/sorties.webp" width="540" height="1170" loading="lazy" alt="L'écran Sorties : les sorties du jour autour de Vannes"></div>
+      <figcaption><b><a href="/sorties/">Les sorties du coin</a></b><span>Marchés, concerts, spectacles, triés par jour et par distance.</span></figcaption>
     </figure>
     <figure>
-      <div class="phone"><div class="scr" role="img" aria-label="Exemple d'écran : balades et randonnées autour d'Annecy">
-        <div class="s-top"><small>Autour d'Annecy</small><b>Prendre l'air</b></div>
-        <div class="s-body">
-          <div class="s-chips"><span class="on">Tout</span><span>À pied</span><span>Vélo</span><span>Facile</span><span>&lt; 2 h</span></div>
-          <div class="s-walk" style="--c:#2B9A66"><b>Tour du lac à vélo</b><small><em>Facile</em> · 3 h · 40 km · boucle</small></div>
-          <div class="s-walk" style="--c:#0D8BE6"><b>Sentier des crêtes</b><small><em style="color:#0D8BE6">Moyen</em> · 2 h 30 · 8 km</small></div>
-          <div class="s-walk" style="--c:#2B9A66"><b>Balade des vieux quartiers</b><small><em>Facile</em> · 1 h · 3 km · boucle</small></div>
-          <div class="s-walk" style="--c:#F76B15"><b>Montée au belvédère</b><small><em style="color:#F76B15">Difficile</em> · 4 h · 12 km</small></div>
-        </div>
-        <div class="s-nav"><span>Accueil</span><span>Carte</span><span>Sorties</span><span class="on">Explorer</span></div>
-      </div></div>
-      <figcaption>Prendre l'air</figcaption>
+      <div class="phone"><img src="/img/ecrans/explorer.webp" width="540" height="1170" loading="lazy" alt="L'écran Explorer : dix univers en pavés de couleur"></div>
+      <figcaption><b>Explorer en 10 univers</b><span>Toutes les rubriques, rangées par couleur.</span></figcaption>
     </figure>
     <figure>
-      <div class="phone"><div class="scr" role="img" aria-label="Exemple d'écran : recherche du mot brocante autour de Lille, avec une faute de frappe">
-        <div class="s-top"><small>Autour de Lille</small><b>Chercher</b></div>
-        <div class="s-body">
-          <div class="s-search">🔎 brocnate</div>
-          <div class="s-hint">Résultats pour «&nbsp;brocante&nbsp;»</div>
-          <div class="s-ev"><i style="background:#F5BE00">🧺</i><span><em>Brocante</em><b>Braderie du centre</b><small>Samedi · 1 km</small></span></div>
-          <div class="s-ev"><i style="background:#F76B15">📚</i><span><em>Marché</em><b>Marché aux livres</b><small>Dimanche · 2 km</small></span></div>
-          <div class="s-ev"><i style="background:#9B4CC4">🧸</i><span><em>Bourse</em><b>Bourse aux jouets</b><small>Dim. 6 déc. · 4 km</small></span></div>
-        </div>
-        <div class="s-nav"><span>Accueil</span><span>Carte</span><span class="on">Sorties</span><span>Explorer</span></div>
-      </div></div>
-      <figcaption>Une recherche qui comprend</figcaption>
+      <div class="phone"><img src="/img/ecrans/meteo.webp" width="540" height="1170" loading="lazy" alt="La météo de la journée, heure par heure"></div>
+      <figcaption><b><a href="/meteo-vigilances/">Météo et vigilances</a></b><span>Le temps heure par heure et les alertes officielles.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="/img/ecrans/marees.webp" width="540" height="1170" loading="lazy" alt="L'horloge des marées et les prochaines pleines mers"></div>
+      <figcaption><b><a href="/marees-peche/">Les marées de ta plage</a></b><span>L'horloge de la marée et les heures du jour.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="/img/ecrans/repas.webp" width="540" height="1170" loading="lazy" alt="Les idées de repas du midi et du soir"></div>
+      <figcaption><b><a href="/recettes-menus/">Idées repas</a></b><span>Des recettes avec ce que tu as, et la liste de courses.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="/img/ecrans/jardin.webp" width="540" height="1170" loading="lazy" alt="Le jardin au fil du mois : semer, planter, récolter"></div>
+      <figcaption><b><a href="/jardin/">Au jardin</a></b><span>Quoi semer, planter et récolter ce mois-ci.</span></figcaption>
     </figure>
   </div>
-  <p class="sub" style="margin:6px 0 0;font-size:14px">Écrans illustrés à titre d'exemple.</p>
+  <p class="glisse"><i>Fais glisser pour voir les six écrans. </i>Ce sont de vrais écrans de l'appli, avec des sorties d'exemple.</p>
+  <div class="free">
+    <h3>Et aussi, dès aujourd'hui</h3>
+    <ul class="ok">
+      <li>Balades et randonnées</li>
+      <li>Carburant, pharmacies de garde et infos pratiques</li>
+      <li>Garde alternée</li>
+      <li>Lecture à voix haute</li>
+      <li>«&nbsp;Qui emmène qui&nbsp;?&nbsp;» pour y aller ensemble</li>
+      <li>Recherche qui comprend, même avec une faute</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="respect">
+  <h2 id="respect">Une appli qui te respecte</h2>
+  <div class="grid">
+    <div class="card"><h3>🔒 Tes données restent chez toi</h3><p>L'essentiel de tes données reste sur ton téléphone ou ton ordinateur. Pas de publicité, pas de pistage, pas de revente de données.</p></div>
+    <div class="card"><h3>🧭 Conçue en France, par une petite équipe</h3><p><span class="iri">Iri<span>S</span>cope</span> est encore en phase de tests et grandit avec ses premiers testeurs. Les comptes sont hébergés en Europe, et l'appli s'appuie sur des sources publiques et officielles.</p></div>
+  </div>
 </section>
 
 <section aria-labelledby="telephones">
-  <h2 id="telephones">Sur Android et sur iPhone</h2>
-  <p class="sub"><span class="iri">Iri<span>S</span>cope</span> arrive sur les deux. Voici nos prévisions, qui peuvent bouger un peu. En attendant, les premiers membres l'utilisent déjà.</p>
+  <h2 id="telephones">Sur ton téléphone, partout en France</h2>
+  <p class="sub">Grande ville, bourg ou village, en métropole comme à La Réunion ou en Martinique&nbsp;: choisis ta commune, et ajoute celle de tes vacances ou de tes proches.</p>
   <div class="grid">
     <div class="card os">
       <h3><span class="tag" style="--c:#30A46C">Android</span></h3>
       <p class="when">Sortie sur Google Play&nbsp;: <b>dès que Google l'a validée</b></p>
-      <p>Dès maintenant, les premiers testeurs installent l'appli sur leur téléphone Android&nbsp;: nous t'envoyons le lien et les étapes.</p>
+      <p>En attendant, nous t'envoyons le lien et les étapes pour l'installer.</p>
     </div>
     <div class="card os">
       <h3><span class="tag" style="--c:#0D8BE6">iPhone</span></h3>
-      <p class="when">Sortie prévue sur l'App Store&nbsp;: <b>fin janvier</b></p>
-      <p>Dès maintenant, <span class="iri">Iri<span>S</span>cope</span> s'utilise dans Safari et s'ajoute à l'écran d'accueil comme une appli&nbsp;: bouton Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;».</p>
+      <p class="when">Sortie prévue sur l'App Store&nbsp;: <b>fin janvier</b></p>
+      <p>En attendant, <span class="iri">Iri<span>S</span>cope</span> s'utilise dans Safari et s'ajoute à l'écran d'accueil comme une appli.</p>
     </div>
   </div>
   <p style="margin:16px 0 0"><a class="btn btn-ghost" href="/commencer/" style="text-decoration:none">Essayer sur mon téléphone</a></p>
 </section>
 
-<section aria-labelledby="france">
-  <h2 id="france">Partout en France</h2>
-  <p class="sub">Grande ville, bourg ou village&nbsp;: choisis ta commune, et ajoute celle de tes vacances ou de tes proches.</p>
-  <div class="chips grille trois"><span>Bordeaux</span><span>Clermont-Ferrand</span><span>Dijon</span><span>Grenoble</span><span>Lille</span><span>Lyon</span><span>Marseille</span><span>Montpellier</span><span>Nantes</span><span>Paris</span><span>Rennes</span><span>Toulouse</span><span class="more plein">et ta commune</span></div>
-</section>
-
-<section aria-labelledby="aujourdhui">
-  <div class="free">
-    <h2 id="aujourdhui">Aujourd'hui dans IriScope</h2>
-    <p class="essai2">Aujourd'hui, les testeurs essaient tout cela librement, et leurs retours font grandir l'appli.</p>
-    <ul class="ok">
-      <li>Toutes les sorties de tes zones</li>
-      <li>Météo et vigilances officielles</li>
-      <li>Balades et infos pratiques</li>
-      <li>Recettes, menus et liste de courses</li>
-      <li>Marées de ta plage</li>
-      <li>Jardin au fil du mois</li>
-      <li>«&nbsp;Qui emmène qui&nbsp;?&nbsp;» pour y aller ensemble</li>
-      <li>Recherche tolérante aux fautes</li>
-      <li>Lecture à voix haute</li>
-      <li>Thème clair et sombre</li>
-    </ul>
-  </div>
-</section>
-
-<section class="duo" aria-label="À propos">
+<section class="duo" aria-label="Professionnels" style="grid-template-columns:1fr">
   <div class="card">
-    <h3>Une appli française, en train de naître</h3>
-    <p><span class="iri">Iri<span>S</span>cope</span> est conçue en France par une toute petite équipe passionnée de vie locale. Elle est encore en phase de tests&nbsp;: ses premiers testeurs l'essaient et la font grandir avec nous. Les comptes sont hébergés en Europe, et l'appli s'appuie sur des sources publiques et officielles.</p>
-  </div>
-  <div class="card">
-    <h3>Mairie, office de tourisme, salle, commerce, association&nbsp;: faisons connaissance</h3>
-    <p>Tu organises des sorties ou des événements&nbsp;? Ton programme figure gratuitement dans <span class="iri">Iri<span>S</span>cope</span>.</p>
-    <p>Tu veux aller plus loin&nbsp;? Imaginons ensemble un partenariat à ta mesure pour te faire connaître de ceux qui vivent autour de toi.</p>
+    <h3>Mairie, office de tourisme, salle, commerce, association</h3>
+    <p>Ton programme figure gratuitement dans <span class="iri">Iri<span>S</span>cope</span>. Et pour aller plus loin, imaginons ensemble un partenariat à ta mesure.</p>
     <a class="btn btn-ghost" href="/professionnels/" style="text-decoration:none;margin-top:14px">Voir la page des professionnels</a>
   </div>
 </section>
@@ -437,40 +323,30 @@ details p{margin:0 0 14px;color:var(--muted)}
   <details><summary>Mairie, salle, commerce, association&nbsp;: comment apparaître&nbsp;?</summary><p>Ton programme y figure gratuitement. Écris-nous ou consulte la <a href="/professionnels/">page des professionnels</a>.</p></details>
 </section>
 
-<section aria-labelledby="bientot">
-  <h2 id="bientot">Bientôt, grâce à toi</h2>
-  <p class="sub">Ce qui se prépare, à partir des idées de la communauté.</p>
-  <div class="grid">
-    <div class="card feat"><span class="ico" style="--c:#d6f1e3">📍</span><div><h3>«&nbsp;J'y suis, ça a bien lieu&nbsp;»</h3><p>D'un geste, confirme qu'une sortie a bien lieu, pour tous ceux qui hésitent encore.</p></div></div>
-    <div class="card feat"><span class="ico" style="--c:#d5ebfc">💬</span><div><h3>Demander aux voisins</h3><p>Une question sur ton coin&nbsp;? Ceux qui y vivent te répondent.</p></div></div>
-    <div class="card feat"><span class="ico" style="--c:#fdf1c2">⏰</span><div><h3>L'heure de partir</h3><p>Un rappel au bon moment pour ne pas manquer ta sortie.</p></div></div>
-  </div>
-  <p class="sub" style="margin:16px 0 0">Il manque quelque chose&nbsp;? <a href="#contact" style="font-weight:800">Soumets ton idée</a>, nous y répondons.</p>
-  <p style="margin:16px 0 0"><a class="btn btn-ghost" href="/journal/" style="text-decoration:none">Où en est <span class="iri">Iri<span>S</span>cope</span>&nbsp;?</a></p>
-</section>
-
 <section aria-labelledby="pierre">
   <div class="build">
     <div>
       <h2 id="pierre">Chacun apporte sa pierre</h2>
-      <p class="sub"><span class="iri">Iri<span>S</span>cope</span> se construit pierre après pierre. En arrivant maintenant, tu poses l'une des premières, celles des fondations&nbsp;: elle rend l'ensemble plus solide et apporte plus d'infos à toute la communauté.</p>
-      <ul class="bricks">
-        <li><b>Propose une sortie</b><span>La fête de ton quartier ou le loto de ton association profite à tous tes voisins.</span></li>
-        <li><b>Signale une erreur</b><span>Un horaire changé, un lieu fermé&nbsp;: une correction, et tout le monde est mieux informé.</span></li>
-        <li><b>Donne ton avis</b><span>Dis-nous ce qui manque près de chez toi, l'appli grandit avec tes retours.</span></li>
-        <li><b>Soumets tes idées et tes envies</b><span>Une rubrique, une fonction, un rêve pour ta commune&nbsp;: les meilleures idées viennent de toi.</span></li>
+      <p class="sub"><span class="iri">Iri<span>S</span>cope</span> se construit pierre après pierre, avec des gens du coin qui partagent et s'entraident. En arrivant maintenant, tu poses l'une des premières.</p>
+      <ul class="bricks grille">
+        <li><b>Donne ton avis</b></li>
+        <li><b>Propose une sortie</b></li>
+        <li><b>Signale une erreur</b></li>
+        <li><b>Soumets tes idées</b></li>
       </ul>
     </div>
     <div class="wall" role="img" aria-label="Des fondations en pierres aux couleurs de l'arc-en-ciel, avec une pierre à ton nom"><div class="row"><span style="flex:2;background:#E5484D"></span><span style="flex:3;background:#E5484D"></span><span style="flex:2;background:#E5484D"></span><span style="flex:3;background:#E5484D"></span></div><div class="row"><span style="flex:3;background:#F76B15"></span><span style="flex:2;background:#F76B15"></span><span style="flex:3;background:#F76B15"></span><span style="flex:2;background:#F76B15"></span></div><div class="row"><span style="flex:2;background:#F5BE00"></span><span style="flex:3;background:#F5BE00"></span><span style="flex:3;background:#F5BE00"></span><span style="flex:2;background:#F5BE00"></span></div><div class="row"><span style="flex:3;background:#30A46C"></span><span style="flex:2;background:#30A46C"></span><span class="you" style="flex:3">Toi</span><span style="flex:2;background:#30A46C"></span></div><div class="row"><span style="flex:2;background:#0D8BE6"></span><span style="flex:3;background:#0D8BE6"></span><span style="flex:2;background:#0D8BE6"></span><span style="flex:3;background:#0D8BE6"></span></div><div class="row"><span style="flex:3;background:#4C3FD6"></span><span style="flex:2;background:#4C3FD6"></span><span style="flex:3;background:#4C3FD6"></span><span style="flex:2;background:#4C3FD6"></span></div></div>
   </div>
-  <p class="share"><button type="button" class="btn btn-ghost" id="partager">Inviter un proche à apporter sa pierre</button></p>
+  <p class="sub" style="margin:20px 0 0">Ce qui se prépare, à partir des idées de la communauté&nbsp;: «&nbsp;J'y suis, ça a bien lieu&nbsp;», demander aux voisins, l'heure de partir.</p>
+  <p class="share deux"><a class="btn btn-ghost" href="/journal/" style="text-decoration:none"><span>Où en est <span class="iri">Iri<span>S</span>cope</span>&nbsp;?</span></a><button type="button" class="btn btn-ghost" id="partager">Inviter un proche à apporter sa pierre</button></p>
 </section>
+
 
 <section id="contact">
   <div class="cta-card">
     <svg class="eye" viewBox="-500 -500 1000 820" width="110" height="90" aria-hidden="true"><line x1="-310" y1="-179" x2="-395" y2="-228" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><line x1="-179" y1="-310" x2="-228" y2="-395" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><line x1="0" y1="-358" x2="0" y2="-456" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><line x1="179" y1="-310" x2="228" y2="-395" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><line x1="310" y1="-179" x2="395" y2="-228" stroke="currentColor" stroke-width="56" stroke-linecap="round"/><circle r="307" fill="currentColor"/><path d="M0,0 L0.0,-215.0 A215,215 0 0 1 168.1,-134.1 Z" fill="#E5484D"/><path d="M0,0 L168.1,-134.1 A215,215 0 0 1 209.6,47.8 Z" fill="#F76B15"/><path d="M0,0 L209.6,47.8 A215,215 0 0 1 93.3,193.7 Z" fill="#F5BE00"/><path d="M0,0 L93.3,193.7 A215,215 0 0 1 -93.3,193.7 Z" fill="#30A46C"/><path d="M0,0 L-93.3,193.7 A215,215 0 0 1 -209.6,47.8 Z" fill="#0D8BE6"/><path d="M0,0 L-209.6,47.8 A215,215 0 0 1 -168.1,-134.1 Z" fill="#4C3FD6"/><path d="M0,0 L-168.1,-134.1 A215,215 0 0 1 -0.0,-215.0 Z" fill="#9B4CC4"/><circle r="87" fill="#14286B"/><circle cx="61" cy="-62" r="37" fill="#fff"/></svg>
     <h2>Donnons naissance à la communauté <span class="iri">Iri<span>S</span>cope</span></h2>
-    <p><span class="iri">Iri<span>S</span>cope</span> démarre, et sa communauté se construit avec ses premiers testeurs. Essaie l'appli avant tout le monde et dis-nous ce qui manque près de chez toi&nbsp;: chaque avis compte.</p>
+    <p>Essaie l'appli avant tout le monde et dis-nous ce qui manque près de chez toi&nbsp;: chaque avis compte.</p>
     <p class="founder">⭐ Les premiers testeurs deviennent <b>membres fondateurs</b> de la communauté <span class="iri">Iri<span>S</span>cope</span>.</p>
     <form id="participer" class="form">
       <label>Ton prénom<input name="prenom" autocomplete="given-name" required maxlength="40"></label>

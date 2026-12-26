@@ -10,3 +10,7 @@ Site vitrine publié sur https://iriscope-app.fr/
 - Guillemets et signes doubles : toujours soudés au mot par une espace insécable (`«&nbsp;mot&nbsp;»`, `mot&nbsp;:`).
 - Journal : les trois dernières versions restent ouvertes, les précédentes vont dans le bloc replié de leur mois (`<details class="mois">`).
 - `/maj/` : page de mise à jour de l'APK (l'appli peut y renvoyer avec `?v=1.05.75`).
+
+## Écrans de l'appli sur l'accueil
+
+Les images de `img/ecrans/` sont de vraies captures de l'appli (version web locale, profil d'exemple « Camille » à Vannes, sorties d'exemple). Elles se refont d'une commande avec le robot de la revue : outils `seed-vitrine.js` et `vitrine.js`, notice dans le dossier de dépôt du projet (`site/accueil-court-26-dec/LISEZ-MOI.md`). À refaire quand l'appli change d'aspect ou quand la saison des captures ne colle plus.
