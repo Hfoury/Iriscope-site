@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mise à jour d'IriScope</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://iriscope-app.fr/maj/"><link rel="icon" href="/favicon.ico"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#14286B">
+<style>
+a,button,summary{-webkit-tap-highlight-color:transparent}
+@font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:600 900;font-display:swap}
+.iri{font-weight:900;white-space:nowrap}.iri span{font-size:1.36em;line-height:0;vertical-align:-.055em;background:linear-gradient(180deg,#E5484D 21.5%,#F76B15 33.3%,#F5BE00 44%,#30A46C 53.6%,#0D8BE6 63.2%,#4C3FD6 75%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#101a40;color:#e8ecf5;font:600 16.5px/1.55 Nunito,system-ui,sans-serif}
+.bar{height:5px;background:linear-gradient(90deg,#E5484D,#F76B15,#F5BE00,#30A46C,#0D8BE6,#4C3FD6)}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:26px 18px 40px}
+img{height:46px;width:auto;display:block;margin:0 auto 18px}
+h1{font-size:26px;font-weight:900;line-height:1.15;margin:0 0 8px;color:#fff;text-align:center}
+p{margin:0 0 6px}.c{text-align:center;color:#b3bcd4}
+.btn{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:#fff;color:#14286B;font-weight:900;font-size:17px;text-decoration:none;padding:12px 20px;margin:18px 0}
+ol{margin:0 0 14px;padding-left:24px}li{margin:6px 0}
+.note{border-left:5px solid #F76B15;background:#2a1d12;border-radius:12px;padding:12px 14px;color:#e8ecf5;font-size:15.5px}
+</style></head><body>
+<div class="bar"></div>
+<main>
+<a href="/"><img src="/img/logo-fonce.svg" alt="IriScope" width="176" height="46"></a>
+<h1>Mise à jour d'<span class="iri">Iri<span>S</span>cope</span></h1>
+<p class="c">Le téléchargement démarre tout seul. S'il ne démarre pas, touche le bouton.</p>
+<a class="btn" id="dl" href="https://github.com/Hfoury/iriscope/releases/latest/download/iriscope.apk">Télécharger la mise à jour</a>
+<ol><li>Attends la fin du téléchargement (environ 40 Mo).</li><li>Touche «&nbsp;Ouvrir&nbsp;», ou retrouve le fichier dans tes téléchargements.</li><li>Accepte l'installation. Tes réglages sont conservés.</li></ol>
+<p class="note">Si le téléphone demande d'autoriser l'installation depuis ce navigateur, accepte&nbsp;: c'est normal hors de Google Play. Tu peux ensuite fermer cet onglet.</p>
+</main>
+<script>
+/* L'appli donne le numéro de version dans l'adresse (?v=1.05.75) : le fichier téléchargé porte alors ce numéro. Sans numéro, on prend la dernière version publiée. */
+(function(){
+var apk='https://github.com/Hfoury/iriscope/releases/latest/download/iriscope.apk',a=document.getElementById('dl');
+var v=(/[?&]v=(\d+\.\d+\.\d+)(?:&|$)/.exec(location.search)||[])[1];
+if(v){apk='https://github.com/Hfoury/iriscope/releases/download/v'+v+'/Iriscope-'+v+'.apk';a.href=apk;}
+setTimeout(function(){location.href=apk;},600);
+})();
+</script>
+</body></html>

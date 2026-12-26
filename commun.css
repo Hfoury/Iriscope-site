@@ -1,0 +1,19 @@
+/* Pièces communes à toutes les pages du site : une seule écriture, valable partout (règle du codage unique).
+   Chargé après le style de la page : ce qui est écrit ici l'emporte. */
+/* Bas de page : le même sur toutes les pages. Chaque lien fait 44 de haut pour le doigt. */
+footer{border-top:1px solid var(--line,#2f3d75);padding:22px 0 40px;color:var(--muted,#b3bcd4);font-size:14.5px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 6px}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:800;color:inherit}
+footer .ver{margin:8px 0 0}footer .ver a{display:inline;min-height:0}
+/* Boutons et pilules de navigation : 44 de haut au moins. */
+.back,.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.back{padding:6px 16px}
+.grille a{width:100%;height:100%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;border-radius:22px;line-height:1.2}
+/* Grille de pilules : même largeur, même hauteur, bord à bord (règle des pilules de l'appli). */
+.grille{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:0;list-style:none}ul.grille{margin:16px 0 0}
+.grille>*{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;margin:0}
+.grille .plein{grid-column:1/-1}
+@media (min-width:360px){.grille.trois{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:620px){.grille.trois{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){.grille.trois{grid-template-columns:repeat(6,1fr)}}
+@media print{footer nav,.back,.bar{display:none}}

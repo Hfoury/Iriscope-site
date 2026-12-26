@@ -3,23 +3,35 @@
 <title>Confidentialité de l'appli · IriScope</title>
 <meta name="description" content="Quelles données l'appli IriScope utilise, où elles sont gardées, combien de temps, et comment supprimer ton compte.">
 <link rel="canonical" href="https://iriscope-app.fr/confidentialite/"><link rel="icon" href="/favicon.ico">
-<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Confidentialité de l'appli · IriScope"><meta property="og:image" content="https://iriscope-app.fr/img/partage.jpg">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#14286B">
 <style>
 a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-highlight-color:transparent}
 @font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:600 900;font-display:swap}
 .iri{font-family:Nunito,system-ui,sans-serif;font-weight:900;white-space:nowrap}.iri span{font-size:1.36em;line-height:0;vertical-align:-.055em;background:linear-gradient(180deg,#E5484D 21.5%,#F76B15 33.3%,#F5BE00 44%,#30A46C 53.6%,#0D8BE6 63.2%,#4C3FD6 75%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 
-:root{--bg:#f6f8fc;--ink:#1d2433;--muted:#566074;--h:#14286B;--card:#fff;--line:#e3e8f2}
-:root{--bg:#101a40;--ink:#e8ecf5;--muted:#b3bcd4;--h:#9fb6ff;--card:#1a2757;--line:#2f3d75}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-h1{color:var(--h);font-size:28px;line-height:1.2}h2{color:var(--h);font-size:20px;margin-top:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
-a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
-</style></head><body><div class="wrap">
-<p><a href="/">← Retour à l'accueil</a></p>
+:root{--bg:#101a40;--card:#1a2757;--ink:#e8ecf5;--muted:#b3bcd4;--line:#2f3d75;--h:#dfe6ff;--arc:linear-gradient(90deg,#E5484D,#F76B15,#F5BE00,#30A46C,#0D8BE6,#4C3FD6)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:600 16.5px/1.55 Nunito,system-ui,sans-serif}
+a{color:inherit}.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.bar{height:5px;background:var(--arc)}
+header{background:linear-gradient(170deg,#14286B,#0b1747);padding:14px 0 28px}
+.back{color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px}
+header img{height:42px;width:auto;display:block;margin:20px 0 16px}
+h1{font-size:clamp(28px,7.4vw,42px);font-weight:900;line-height:1.12;margin:0;color:#fff;letter-spacing:-.01em}
+header p{margin:12px 0 0;font-size:18px;opacity:.95;max-width:34em}
+main{padding-top:10px;padding-bottom:36px}
+h2{color:var(--h);font-size:clamp(21px,5.2vw,26px);font-weight:900;line-height:1.2;margin:28px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px}
+main a{color:var(--h);font-weight:800}p,li{color:var(--ink)}
+</style><link rel="stylesheet" href="/commun.css"></head><body>
+<div class="bar"></div>
+<header><div class="wrap">
+<a class="back" href="/">← Accueil</a>
+<a href="/"><img src="/img/logo-fonce.svg" alt="IriScope" width="161" height="42"></a>
 <h1>Confidentialité de l'appli <span class="iri">Iri<span>S</span>cope</span></h1>
-<p>Dernière mise à jour : 15 décembre 2026. Cette page concerne l'appli <span class="iri">Iri<span>S</span>cope</span> sur Android et sur le web.</p>
+</div></header>
+<main class="wrap">
+<p>Dernière mise à jour&nbsp;: 15 décembre 2026. Cette page concerne l'appli <span class="iri">Iri<span>S</span>cope</span> sur Android et sur le web.</p>
 
 <h2>En bref</h2>
 <div class="card"><ul style="margin:0;padding-left:20px">
@@ -27,17 +39,17 @@ a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
 <li>Tes réglages, tes zones, tes favoris et ton agenda restent sur ton téléphone.</li>
 <li>Ta position n'est jamais envoyée à nos serveurs.</li>
 <li>Ce que tu choisis de partager (un avis, une photo, une idée, une sortie) est signé de ton seul prénom.</li>
-<li>Si tu poses une question à l'assistant « Demande à <span class="iri">Iri<span>S</span>cope</span> », elle est transmise à Anthropic, qui fournit le modèle d'intelligence artificielle. Nous ne gardons pas le texte de tes questions.</li>
-<li>Tu peux supprimer ton compte à tout moment : <a href="#supprimer">voir comment</a>.</li>
+<li>Si tu poses une question à l'assistant «&nbsp;Demande à <span class="iri">Iri<span>S</span>cope</span>&nbsp;», elle est transmise à Anthropic, qui fournit le modèle d'intelligence artificielle. Nous ne gardons pas le texte de tes questions.</li>
+<li>Tu peux supprimer ton compte à tout moment&nbsp;: <a href="#supprimer">voir comment</a>.</li>
 </ul></div>
 
 <h2>Qui est responsable</h2>
-<p>L'appli est éditée par l'équipe <span class="iri">Iri<span>S</span>cope</span>. Pour toute question ou demande sur tes données : <a href="mailto:contact@iriscope-app.fr">contact@iriscope-app.fr</a>.</p>
+<p>L'appli est éditée par l'équipe <span class="iri">Iri<span>S</span>cope</span>. Pour toute question ou demande sur tes données&nbsp;: <a href="mailto:contact@iriscope-app.fr">contact@iriscope-app.fr</a>.</p>
 
 <h2>Ton compte</h2>
-<p>Pour créer un compte, nous demandons seulement ton adresse e-mail. Elle sert à t'envoyer un code de connexion et à retrouver ton compte, jamais à de la publicité. Si tu choisis un mot de passe, il est gardé sous forme chiffrée : nous ne pouvons pas le lire.</p>
-<p>Le numéro du département de ta zone « Maison » est rangé avec ton compte, pour la carte de la communauté. Jamais ta ville, ta position ni ton nom. Ton prénom n'y apparaît que si tu coches la case prévue pour cela, décochée au départ. Tu peux le retirer à tout moment dans Réglages › L'appli › Mon compte.</p>
-<p>Une fois par jour au plus, ton compte note aussi la date de ta dernière ouverture de l'appli, sa version et le type d'appareil (Android, iPhone ou web). Cela nous sert à savoir combien de membres utilisent l'appli et quelles versions sont encore en service. Rien d'autre : ni position, ni ce que tu regardes.</p>
+<p>Pour créer un compte, nous demandons seulement ton adresse e-mail. Elle sert à t'envoyer un code de connexion et à retrouver ton compte, jamais à de la publicité. Si tu choisis un mot de passe, il est gardé sous forme chiffrée&nbsp;: nous ne pouvons pas le lire.</p>
+<p>Le numéro du département de ta zone «&nbsp;Maison&nbsp;» est rangé avec ton compte, pour la carte de la communauté. Jamais ta ville, ta position ni ton nom. Ton prénom n'y apparaît que si tu coches la case prévue pour cela, décochée au départ. Tu peux le retirer à tout moment dans Réglages › L'appli › Mon compte.</p>
+<p>Une fois par jour au plus, ton compte note aussi la date de ta dernière ouverture de l'appli, sa version et le type d'appareil (Android, iPhone ou web). Cela nous sert à savoir combien de membres utilisent l'appli et quelles versions sont encore en service. Rien d'autre&nbsp;: ni position, ni ce que tu regardes.</p>
 <p>Les comptes sont hébergés par Supabase, dans l'Union européenne (Irlande). Les e-mails de connexion sont envoyés par Brevo (France).</p>
 
 <h2>Ce qui reste sur ton téléphone</h2>
@@ -45,32 +57,32 @@ a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
 <p>Si tu relies deux téléphones ou crées un groupe avec tes proches, ces réglages et tes partages transitent par un canal privé, protégé par un code tiré au hasard que toi seul(e) communiques. Les messages y sont gardés 12 heures au plus.</p>
 
 <h2>Ta position</h2>
-<p>L'appli demande l'accès à ta position uniquement si tu touches un bouton qui en a besoin (par exemple « Autour de moi »). Elle sert à chercher la météo, les sorties et les services autour de toi. Pour cela, des coordonnées arrondies sont transmises aux services publics qui fournissent ces informations (météo, agendas, cartes). Elles ne sont ni gardées ni reliées à ton compte par nos soins.</p>
+<p>L'appli demande l'accès à ta position uniquement si tu touches un bouton qui en a besoin (par exemple «&nbsp;Autour de moi&nbsp;»). Elle sert à chercher la météo, les sorties et les services autour de toi. Pour cela, des coordonnées arrondies sont transmises aux services publics qui fournissent ces informations (météo, agendas, cartes). Elles ne sont ni gardées ni reliées à ton compte par nos soins.</p>
 
 <h2>Ce que tu choisis de publier</h2>
-<p>Rien n'est publié sans une action de ta part. Selon ce que tu fais :</p>
+<p>Rien n'est publié sans une action de ta part. Selon ce que tu fais&nbsp;:</p>
 <ul>
-<li><strong>« Ça m'intéresse », « J'y vais », « J'y suis »</strong> : un simple compteur anonyme. Aucun prénom, aucune position.</li>
-<li><strong>Un avis, une photo, une sortie proposée, une idée</strong> : ton prénom, ton texte et, le cas échéant, ta photo. Les autres membres peuvent les voir.</li>
+<li><strong>«&nbsp;Ça m'intéresse&nbsp;», «&nbsp;J'y vais&nbsp;», «&nbsp;J'y suis&nbsp;»</strong>&nbsp;: un simple compteur anonyme. Aucun prénom, aucune position.</li>
+<li><strong>Un avis, une photo, une sortie proposée, une idée</strong>&nbsp;: ton prénom, ton texte et, le cas échéant, ta photo. Les autres membres peuvent les voir.</li>
 </ul>
 <p>Chaque envoi porte un identifiant d'appareil tiré au hasard à l'installation. Il sert à éviter les doublons et les abus, et ne dit rien de toi.</p>
-<p>Les textes et les photos sont contrôlés avant d'être montrés (numéros de téléphone, liens, insultes, images inadaptées). Chaque membre peut signaler un contenu : il est masqué après plusieurs signalements, et l'équipe peut le retirer. Tu peux retirer tes propres envois depuis l'appli.</p>
+<p>Les textes et les photos sont contrôlés avant d'être montrés (numéros de téléphone, liens, insultes, images inadaptées). Chaque membre peut signaler un contenu&nbsp;: il est masqué après plusieurs signalements, et l'équipe peut le retirer. Tu peux retirer tes propres envois depuis l'appli.</p>
 <p>Ces envois transitent par le service ntfy.sh, qui les garde 12 heures au plus, puis sont rangés dans un espace public hébergé par GitHub (États-Unis).</p>
 
-<h2>L'assistant « Demande à <span class="iri">Iri<span>S</span>cope</span> »</h2>
+<h2>L'assistant «&nbsp;Demande à <span class="iri">Iri<span>S</span>cope</span>&nbsp;»</h2>
 <p>L'assistant ne s'utilise que si tu lui poses une question, ou si tu lui confies une annonce de sortie à lire. Il faut être connecté(e) à ton compte.</p>
-<p>Ce qui est envoyé : ta question, le nom de ta zone et des communes voisines, et une courte liste de ce que l'appli a trouvé pour y répondre (sorties, lieux, rubriques). Si ta question parle de repas, les régimes, allergies et goûts que tu as réglés dans l'appli sont joints, pour que l'assistant les respecte. Si tu partages une annonce, son texte, son lien ou son image est envoyé pour en tirer la date, le lieu et le titre. Jamais ton adresse e-mail ni ta position exacte.</p>
+<p>Ce qui est envoyé&nbsp;: ta question, le nom de ta zone et des communes voisines, et une courte liste de ce que l'appli a trouvé pour y répondre (sorties, lieux, rubriques). Si ta question parle de repas, les régimes, allergies et goûts que tu as réglés dans l'appli sont joints, pour que l'assistant les respecte. Si tu partages une annonce, son texte, son lien ou son image est envoyé pour en tirer la date, le lieu et le titre. Jamais ton adresse e-mail ni ta position exacte.</p>
 <p>Ces éléments passent par notre serveur, hébergé par Supabase dans l'Union européenne (Irlande), puis sont transmis à Anthropic (États-Unis), qui fournit le modèle d'intelligence artificielle. Si tu le demandes, l'assistant peut aussi chercher sur le web. Selon ses conditions, Anthropic n'utilise pas ces échanges pour entraîner ses modèles et les efface sous 30 jours, sauf s'ils sont signalés pour un usage abusif.</p>
 <p>De notre côté, nous ne gardons pas le texte de tes questions ni des réponses. Ton compte note seulement le nombre de questions posées et leur coût, pour tenir le nombre de questions de chacun.</p>
 
 <h2>Écrire à l'équipe</h2>
-<p>Les messages que tu envoies par « Écrire à l'équipe » sont privés : ils sont rangés avec ton compte chez Supabase (Union européenne, Irlande), et personne d'autre que toi et l'équipe ne peut les lire. Ils ne sont jamais publiés.</p>
+<p>Les messages que tu envoies par «&nbsp;Écrire à l'équipe&nbsp;» sont privés&nbsp;: ils sont rangés avec ton compte chez Supabase (Union européenne, Irlande), et personne d'autre que toi et l'équipe ne peut les lire. Ils ne sont jamais publiés.</p>
 
 <h2>Appareil photo, photos, micro, agenda et notifications</h2>
-<p><strong>Appareil photo et photos :</strong> utilisés seulement quand tu choisis d'ajouter une photo, de lire un QR code ou de photographier une liste de courses. Le texte d'une liste en photo est lu sur ton téléphone même : l'image n'est envoyée nulle part.</p>
-<p><strong>Micro :</strong> utilisé seulement quand tu touches le bouton du micro, pour dicter. La dictée passe par la reconnaissance vocale de ton téléphone (sur Android, le service de Google), qui peut passer par Internet. <span class="iri">Iri<span>S</span>cope</span> ne garde pas d'enregistrement.</p>
-<p><strong>Agenda du téléphone :</strong> seulement si tu l'actives, les sorties où tu dis « J'y vais » sont ajoutées à l'agenda que tu choisis, et retirées si tu changes d'avis. L'appli lit la liste de tes agendas pour te laisser choisir, jamais tes rendez-vous.</p>
-<p><strong>Notifications :</strong> elles servent à te prévenir des vigilances, de tes rappels et des nouveautés que tu as demandées ; tu les règles dans l'appli.</p>
+<p><strong>Appareil photo et photos&nbsp;:</strong> utilisés seulement quand tu choisis d'ajouter une photo, de lire un QR code ou de photographier une liste de courses. Le texte d'une liste en photo est lu sur ton téléphone même&nbsp;: l'image n'est envoyée nulle part.</p>
+<p><strong>Micro&nbsp;:</strong> utilisé seulement quand tu touches le bouton du micro, pour dicter. La dictée passe par la reconnaissance vocale de ton téléphone (sur Android, le service de Google), qui peut passer par Internet. <span class="iri">Iri<span>S</span>cope</span> ne garde pas d'enregistrement.</p>
+<p><strong>Agenda du téléphone&nbsp;:</strong> seulement si tu l'actives, les sorties où tu dis «&nbsp;J'y vais&nbsp;» sont ajoutées à l'agenda que tu choisis, et retirées si tu changes d'avis. L'appli lit la liste de tes agendas pour te laisser choisir, jamais tes rendez-vous.</p>
+<p><strong>Notifications&nbsp;:</strong> elles servent à te prévenir des vigilances, de tes rappels et des nouveautés que tu as demandées&nbsp;; tu les règles dans l'appli.</p>
 
 <h2>Ce que nous ne faisons pas</h2>
 <ul>
@@ -84,17 +96,17 @@ a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
 
 <h2>Combien de temps</h2>
 <ul>
-<li>Ton compte : tant que tu le gardes. Il est effacé sous 30 jours au plus après ta demande de suppression.</li>
-<li>Tes envois en transit : 12 heures au plus.</li>
-<li>Tes questions à l'assistant : nous n'en gardons que le nombre et le coût. Anthropic efface les échanges sous 30 jours.</li>
-<li>Tes messages « Écrire à l'équipe » : tant que ton compte existe, ou jusqu'à ce que tu demandes leur effacement.</li>
-<li>Tes avis, photos, idées et sorties publiés : jusqu'à ce que tu les retires, ou que la sortie concernée soit passée.</li>
+<li>Ton compte&nbsp;: tant que tu le gardes. Il est effacé sous 30 jours au plus après ta demande de suppression.</li>
+<li>Tes envois en transit&nbsp;: 12 heures au plus.</li>
+<li>Tes questions à l'assistant&nbsp;: nous n'en gardons que le nombre et le coût. Anthropic efface les échanges sous 30 jours.</li>
+<li>Tes messages «&nbsp;Écrire à l'équipe&nbsp;»&nbsp;: tant que ton compte existe, ou jusqu'à ce que tu demandes leur effacement.</li>
+<li>Tes avis, photos, idées et sorties publiés&nbsp;: jusqu'à ce que tu les retires, ou que la sortie concernée soit passée.</li>
 </ul>
 
 <h2 id="supprimer">Supprimer ton compte et tes données</h2>
 <div class="card">
-<p style="margin-top:0"><strong>Depuis l'appli :</strong> Réglages, puis « L'appli », puis « Mon compte », puis « Supprimer mon compte ». Ton téléphone est vidé et déconnecté aussitôt, et ton département est retiré de la carte. Le compte lui-même (adresse e-mail et informations attachées) est effacé sous 30 jours au plus.</p>
-<p><strong>Sans l'appli :</strong> écris à <a href="mailto:contact@iriscope-app.fr?subject=Suppression%20de%20mon%20compte%20IriScope">contact@iriscope-app.fr</a> depuis l'adresse e-mail de ton compte, avec pour objet « Suppression de mon compte ». Nous l'effaçons sous 30 jours au plus et te le confirmons.</p>
+<p style="margin-top:0"><strong>Depuis l'appli&nbsp;:</strong> Réglages, puis «&nbsp;L'appli&nbsp;», puis «&nbsp;Mon compte&nbsp;», puis «&nbsp;Supprimer mon compte&nbsp;». Ton téléphone est vidé et déconnecté aussitôt, et ton département est retiré de la carte. Le compte lui-même (adresse e-mail et informations attachées) est effacé sous 30 jours au plus.</p>
+<p><strong>Sans l'appli&nbsp;:</strong> écris à <a href="mailto:contact@iriscope-app.fr?subject=Suppression%20de%20mon%20compte%20IriScope">contact@iriscope-app.fr</a> depuis l'adresse e-mail de ton compte, avec pour objet «&nbsp;Suppression de mon compte&nbsp;». Nous l'effaçons sous 30 jours au plus et te le confirmons.</p>
 <p style="margin-bottom:0">Tu peux aussi nous demander de retirer un avis, une photo, une idée ou une sortie que tu as publiés. Ce qui est gardé sur ton téléphone s'efface en désinstallant l'appli.</p>
 </div>
 
@@ -104,4 +116,6 @@ a{color:var(--h);font-weight:600}p,li{color:var(--ink)}
 <h2>Changements</h2>
 <p>Si cette page change de façon importante, l'appli te le signale et la date en haut de page est mise à jour.</p>
 <p><a href="/mentions-legales.html">Mentions légales du site</a></p>
-</div></body></html>
+</main>
+<footer><div class="wrap"><nav aria-label="Rubriques"><a href="/balades-cueillette/">Balades et cueillette</a><a href="/garde-alternee/">Garde alternée</a><a href="/infos-pratiques/">Infos pratiques</a><a href="/jardin/">Jardin</a><a href="/marees-peche/">Marées et pêche</a><a href="/meteo-vigilances/">Météo</a><a href="/recettes-menus/">Recettes et menus</a><a href="/sorties/">Sorties</a></nav><nav><a href="/">Accueil</a><a href="/professionnels/">Professionnels, mairies, associations</a><a href="/journal/">Où en est IriScope&nbsp;?</a><a href="/mentions-legales.html">Mentions légales et confidentialité</a><a href="mailto:contact@iriscope-app.fr">Contact</a></nav>© 2026 L'équipe <span class="iri">Iri<span>S</span>cope</span> · <span class="iri">Iri<span>S</span>cope</span> est en cours de développement et ses fonctions peuvent évoluer.</div></footer>
+</body></html>

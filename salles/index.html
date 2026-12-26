@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://iriscope-app.fr/salles/">
 <link rel="icon" href="/favicon.ico">
 <meta property="og:title" content="IriScope et votre salle">
-<meta property="og:image" content="https://iriscope-app.fr/img/partage.png">
+<meta property="og:image" content="https://iriscope-app.fr/img/partage.jpg">
 <title>IriScope et votre salle</title>
 <meta name="description" content="IriScope, l'appli de votre coin, fait connaître votre programme à vos futurs spectateurs. Votre programme y figure gratuitement.">
 <meta name="color-scheme" content="dark">
@@ -15,10 +15,13 @@ a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-highlight
 
 :root{--navy:#14286B;--ink:#e8ecf5;--muted:#b3bcd4;--bg:#101a40;--card:#1a2757;--green:#4cc38a;--orange:#F76B15}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+body{margin:0;font:600 16.5px/1.55 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.bar{height:5px;background:linear-gradient(90deg,#E5484D,#F76B15,#F5BE00,#30A46C,#0D8BE6,#4C3FD6)}
+h1,h2,h3{font-weight:900}
+.back{color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;margin-bottom:18px}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 header{background:linear-gradient(170deg,#14286B,#0b1747);color:#fff;padding:22px 0 30px}
-header img{height:46px;display:block;margin-bottom:18px}
+header img{height:46px;width:auto;display:block;margin-bottom:18px}header img.papier{display:none}
 h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:0 0 10px}
 header p{font-size:18px;margin:0;opacity:.93;max-width:620px}
 section{margin:26px 0}
@@ -33,12 +36,11 @@ ul.ok li{padding:5px 0 5px 28px;position:relative}
 ul.ok li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
 .note{border-left:5px solid var(--orange);background:#2a1d12;border-radius:12px;padding:14px 16px;margin-top:10px}
 .cta{display:inline-block;background:#fff;color:#14286B;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:999px;margin-top:6px}
-footer{padding:18px 0 40px;color:var(--muted);font-size:14px}
 @media print{
 @page{size:A4;margin:0}
-body{font-size:13px;line-height:1.4}
+body{font:400 13px/1.4 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}h1,h2,h3{font-weight:700}
 .wrap{max-width:none;padding:0 16mm}
-header{padding:14px 0 18px}header img{height:36px;margin-bottom:12px}
+header{padding:14px 0 18px}header img{height:36px;margin-bottom:12px}header img.ecran{display:none}header img.papier{display:block}
 h1{font-size:26px}header p{font-size:15px;max-width:none}
 section{margin:10px 0;break-inside:avoid}
 h2{font-size:18px;margin-bottom:6px}
@@ -46,24 +48,26 @@ h2{font-size:18px;margin-bottom:6px}
 .grid{grid-template-columns:1fr 1fr;gap:9px}
 .grid .card h3{font-size:14.5px}.grid .card p{font-size:13px}
 ul.ok li{padding:2px 0 2px 24px}
-footer{padding:2px 0 0;font-size:11px}
+footer{padding:2px 0 0;font-size:11px;border:0}
 body{padding-bottom:0}
 }
-</style></head>
+</style><link rel="stylesheet" href="/commun.css"></head>
 <body>
+<div class="bar"></div>
 <header><div class="wrap">
-<a href="/"><img src="logo-fonce.png" alt="IriScope"></a>
+<a class="back" href="/">← Accueil</a>
+<a href="/"><img class="ecran" src="/img/logo-fonce.svg" alt="IriScope" width="176" height="46"><img class="papier" src="logo-fonce.png" alt="IriScope"></a>
 <h1>Faire connaître votre salle à ceux qui habitent autour</h1>
 <p><span class="iri">Iri<span>S</span>cope</span> est une appli qui réunit, pour chaque habitant, les sorties de son coin. Votre programme y a toute sa place.</p>
 </div></header>
 
 <div class="wrap">
 <section>
-<div class="note" style="margin-top:22px"><b>Votre salle et votre programme figurent gratuitement dans <span class="iri">Iri<span>S</span>cope</span> :</b> ni abonnement, ni commission sur vos places. Et si vous souhaitez un jour aller plus loin (mise en avant, partenariat sur mesure), nous le construirons ensemble, sans aucune obligation.</div>
+<div class="note" style="margin-top:22px"><b>Votre salle et votre programme figurent gratuitement dans <span class="iri">Iri<span>S</span>cope</span>&nbsp;:</b> ni abonnement, ni commission sur vos places. Et si vous souhaitez un jour aller plus loin (mise en avant, partenariat sur mesure), nous le construirons ensemble, sans aucune obligation.</div>
 </section>
 <section>
-<h2>Qui sommes-nous ?</h2>
-<div class="card"><p style="margin:0">Une toute petite équipe française, passionnée par la vie locale. Nous voulons que chacun, du jeune au retraité, trouve facilement ce qui se passe près de chez lui : concerts, spectacles, séances de cinéma, marchés, balades. Pas de grands groupes derrière nous, et nous tenons à ce que les salles de proximité soient mises en avant.</p></div>
+<h2>Qui sommes-nous&nbsp;?</h2>
+<div class="card"><p style="margin:0">Une toute petite équipe française, passionnée par la vie locale. Nous voulons que chacun, du jeune au retraité, trouve facilement ce qui se passe près de chez lui&nbsp;: concerts, spectacles, séances de cinéma, marchés, balades. Pas de grands groupes derrière nous, et nous tenons à ce que les salles de proximité soient mises en avant.</p></div>
 </section>
 
 <section>
@@ -81,26 +85,26 @@ body{padding-bottom:0}
 <div class="card">
 <ul class="ok">
 <li>Ni abonnement, ni commission sur vos places.</li>
-<li>Vous restez maître de votre programme : vous nous le transmettez à votre rythme (par exemple un PDF chaque mois), ou nous suivons votre site.</li>
+<li>Vous restez maître de votre programme&nbsp;: vous nous le transmettez à votre rythme (par exemple un PDF chaque mois), ou nous suivons votre site.</li>
 <li>Vos spectateurs sont renvoyés vers votre site pour réserver ou acheter leur place.</li>
 <li>Vous pouvez corriger ou retirer votre salle à tout moment, sur simple message.</li>
-<li>Nous respectons votre image : nom, affiche et textes restent les vôtres.</li>
+<li>Nous respectons votre image&nbsp;: nom, affiche et textes restent les vôtres.</li>
 </ul>
 </div>
 </section>
 
 <section>
-<h2>Où en est <span class="iri">Iri<span>S</span>cope</span> ?</h2>
-<div class="note"><b><span class="iri">Iri<span>S</span>cope</span> est en phase de tests intensifs.</b> Elle n'est pas encore disponible sur les stores, mais cela devrait être le cas pour les fêtes de fin d'année sur Android et fin janvier sur iPhone. En attendant, une version web est déjà utilisable par nos testeurs.</div>
+<h2>Où en est <span class="iri">Iri<span>S</span>cope</span>&nbsp;?</h2>
+<div class="note"><b><span class="iri">Iri<span>S</span>cope</span> est en phase de tests intensifs.</b> Elle n'est pas encore disponible sur les stores&nbsp;: elle le sera sur Android dès que Google l'a validée, et fin janvier sur iPhone. En attendant, une version web est déjà utilisable par nos testeurs.</div>
 </section>
 
 <section>
 <h2>Parlons-en</h2>
 <div class="card">
-<p style="margin-top:0">Une question, une envie d'essayer, ou besoin d'un document ? Écrivez-nous, nous répondons personnellement.</p>
+<p style="margin-top:0">Une question, une envie d'essayer, ou besoin d'un document&nbsp;? Écrivez-nous, nous répondons personnellement.</p>
 <a class="cta" href="mailto:contact@iriscope-app.fr">contact@iriscope-app.fr</a>
 </div>
 </section>
-<footer><a href="/professionnels/" style="color:inherit;font-weight:800">Mairies, offices de tourisme, commerces, associations : la page des professionnels</a><br><br>L'équipe <span class="iri">Iri<span>S</span>cope</span> · <span class="iri">Iri<span>S</span>cope</span> est en cours de développement et ses fonctions peuvent évoluer.</footer>
+<footer><div><nav aria-label="Rubriques"><a href="/balades-cueillette/">Balades et cueillette</a><a href="/garde-alternee/">Garde alternée</a><a href="/infos-pratiques/">Infos pratiques</a><a href="/jardin/">Jardin</a><a href="/marees-peche/">Marées et pêche</a><a href="/meteo-vigilances/">Météo</a><a href="/recettes-menus/">Recettes et menus</a><a href="/sorties/">Sorties</a></nav><nav><a href="/">Accueil</a><a href="/professionnels/">Professionnels, mairies, associations</a><a href="/journal/">Où en est IriScope&nbsp;?</a><a href="/mentions-legales.html">Mentions légales et confidentialité</a><a href="mailto:contact@iriscope-app.fr">Contact</a></nav>© 2026 L'équipe <span class="iri">Iri<span>S</span>cope</span> · <span class="iri">Iri<span>S</span>cope</span> est en cours de développement et ses fonctions peuvent évoluer.</div></footer>
 </div>
 </body></html>
