@@ -17,3 +17,5 @@ footer .ver{margin:8px 0 0}footer .ver a{display:inline;min-height:0}
 @media (min-width:620px){.grille.trois{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:900px){.grille.trois{grid-template-columns:repeat(6,1fr)}}
 @media print{footer nav,.back,.bar{display:none}}
+/* Petits films de l'appli (dossier films/) : même cadre de téléphone partout. */
+.film{display:block;width:min(260px,74vw);height:auto;margin:16px auto 0;border:7px solid #0a1330;border-radius:30px;background:#0a1330}
