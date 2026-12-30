@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://iriscope-app.fr/bar/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Bars et cafés-concerts&nbsp;: annoncez vos concerts dans IriScope">
+<meta property="og:description" content="Envoyez votre affiche, c'est tout. IriScope la lit et annonce vos concerts aux habitants du secteur. Gratuit.">
+<meta property="og:image" content="https://iriscope-app.fr/img/apercu-logo-2.png">
+<title>Bars et cafés-concerts&nbsp;: annoncez vos concerts · IriScope</title>
+<meta name="description" content="Vous faites jouer des musiciens ? Envoyez la photo de votre affiche : IriScope la lit et annonce vos concerts aux habitants du secteur. Gratuit, sans compte.">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#14286B">
+<style>
+a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-highlight-color:transparent}
+@font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:600 900;font-display:swap}
+.iri{font-family:Nunito,system-ui,sans-serif;font-weight:900;white-space:nowrap}.iri span{font-size:1.36em;line-height:0;vertical-align:-.055em;background:linear-gradient(180deg,#E5484D 21.5%,#F76B15 33.3%,#F5BE00 44%,#30A46C 53.6%,#0D8BE6 63.2%,#4C3FD6 75%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+:root{--navy:#14286B;--ink:#e8ecf5;--muted:#b3bcd4;--bg:#101a40;--card:#1a2757;--line:#2f3d75;--green:#4cc38a;--orange:#F58426}
+*{box-sizing:border-box}
+body{margin:0;font:600 16.5px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.bar{height:5px;background:linear-gradient(90deg,#E5484D,#F76B15,#F5BE00,#30A46C,#0D8BE6,#4C3FD6)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(170deg,#14286B,#0b1747);color:#fff;padding:16px 0 14px}
+header .l{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header img{height:38px;width:auto;display:block}
+header .qui{font-size:14px;font-weight:800;color:#dfe6ff;text-align:right;line-height:1.25}
+h1{font-size:clamp(25px,7vw,34px);font-weight:900;line-height:1.14;margin:4px 0 10px;color:#fff}
+.sur{font-size:13px;font-weight:900;letter-spacing:.06em;color:#F5BE00;margin:22px 0 0;text-transform:uppercase}
+p{margin:0 0 12px}.doux{color:var(--muted);font-size:15px}
+.gros{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:18px;background:var(--orange);color:#152A38;font:900 20px/1.2 Nunito,system-ui,sans-serif;padding:14px 16px;cursor:pointer;margin:16px 0 10px;text-align:center}
+.gros[disabled]{opacity:.55;cursor:default}
+.lien{display:block;width:100%;min-height:48px;background:none;border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font:800 15.5px/1.25 Nunito,system-ui,sans-serif;padding:10px 14px;cursor:pointer;margin:8px 0;text-align:center}
+.discret{display:block;width:100%;min-height:44px;background:none;border:0;color:var(--muted);font:800 14.5px Nunito,system-ui,sans-serif;text-decoration:underline;cursor:pointer;margin-top:6px}
+ul.ok{list-style:none;padding:0;margin:14px 0 0}
+ul.ok li{padding:5px 0 5px 28px;position:relative}
+ul.ok li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
+.etab{display:flex;gap:12px;align-items:center}.etab .e{font-size:26px;flex:none}.etab b{display:block;font-size:17.5px;font-weight:900;line-height:1.2}.etab span{color:var(--muted);font-size:14px}
+.apercu{display:block;max-width:100%;max-height:190px;margin:14px auto 0;border-radius:12px;border:1px solid var(--line)}
+.lu{list-style:none;margin:0;padding:0}
+.lu li{border-top:1px solid var(--line)}.lu li:first-child{border-top:0}
+.lu .r{display:grid;grid-template-columns:104px 1fr 18px;gap:10px;align-items:center;width:100%;min-height:58px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:9px 0;cursor:pointer}
+.lu .d{font-weight:900;font-size:15px;line-height:1.25}.lu .d small{display:block;font-weight:800;color:var(--muted);font-size:14px}
+.lu .d small.vide{color:#F5BE00}
+.lu .t{font-weight:900;line-height:1.25;overflow-wrap:anywhere}.lu .t small{display:block;font-weight:700;color:var(--muted);font-size:13.5px}
+.lu .c{color:var(--muted);font-weight:900}
+.lu .ed{display:none;padding:2px 0 14px}.lu li.ouvert .ed{display:block}
+label.ch{display:block;font-size:13px;font-weight:900;color:var(--muted);margin:10px 0 4px;letter-spacing:.03em}
+input[type=text],input[type=date],input[type=time],textarea{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#0e1738;color:var(--ink);font:700 16.5px Nunito,system-ui,sans-serif;padding:10px 12px}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #F5BE00;outline-offset:2px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.case{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;cursor:pointer;font-weight:800;line-height:1.35}
+.case input{width:26px;height:26px;margin:1px 0 0;accent-color:#F58426}
+.alerte{border-left:5px solid var(--orange);background:#2a1d12;border-radius:12px;padding:12px 14px;margin:14px 0;font-weight:800}
+.cache{display:none!important}
+.attente{text-align:center;padding:34px 0}.rond{width:46px;height:46px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--orange);margin:0 auto 14px;animation:t 1s linear infinite}
+@keyframes t{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rond{animation-duration:3s}}
+@media (max-width:350px){.lu .r{grid-template-columns:96px 1fr 14px;gap:8px}.gros{font-size:18.5px}.deux{grid-template-columns:1fr}}
+input[type=date],input[type=time]{min-width:0;max-width:100%}
+main{min-height:62vh;padding-bottom:26px}
+</style>
+<link rel="stylesheet" href="/commun.css"></head>
+<body>
+<div class="bar"></div>
+<header><div class="wrap"><div class="l">
+<a href="/"><img src="/img/logo-fonce.svg" alt="IriScope" width="146" height="38"></a>
+<div class="qui" id="qui">Bars et cafés-concerts</div>
+</div></div></header>
+
+<main class="wrap">
+
+<!-- 1. Première visite -->
+<section id="e-accueil" class="cache">
+<p class="sur">Vous faites jouer des musiciens&nbsp;?</p>
+<h1>Envoyez-nous votre affiche. C'est tout.</h1>
+<p>Vous l'avez déjà faite pour votre vitrine ou votre page Facebook. <span class="iri">Iri<span>S</span>cope</span> la lit et annonce vos concerts aux habitants du secteur.</p>
+<button class="gros" type="button" data-photo>📷 Envoyer mon affiche</button>
+<p class="doux">Une photo ou une capture d'écran. L'ardoise du comptoir marche aussi. Rien à remplir, pas de compte à créer.</p>
+<ul class="ok"><li>Gratuit, sans abonnement ni commission.</li><li>30 secondes, depuis votre téléphone.</li><li>Tous les concerts de l'affiche sont lus d'un coup.</li></ul>
+<p class="sur">Pas d'affiche&nbsp;?</p>
+<button class="lien" type="button" id="b-texte">Coller le texte de mon annonce</button>
+</section>
+
+<!-- 1 bis. Le texte de l'annonce -->
+<section id="e-texte" class="cache">
+<p class="sur">Pas d'affiche</p>
+<h1>Collez le texte de votre annonce</h1>
+<p class="doux">Celui de votre page Facebook ou de votre lettre aux habitués, tel quel.</p>
+<label class="ch" for="texte">VOTRE ANNONCE</label>
+<textarea id="texte" maxlength="3000" placeholder="Samedi 9 janvier, 21h30 : The Electric Mules…"></textarea>
+<button class="gros" type="button" id="b-lire-texte">Lire mon annonce</button>
+<button class="discret" type="button" data-retour>Revenir</button>
+</section>
+
+<!-- Lecture en cours -->
+<section id="e-attente" class="cache"><div class="attente"><div class="rond"></div><p><b id="attente-t">Je lis votre affiche…</b></p><p class="doux">Une dizaine de secondes.</p></div></section>
+
+<!-- 2. C'est lu -->
+<section id="e-lu" class="cache">
+<p class="sur">Voilà ce que j'ai lu</p>
+<img class="apercu cache" id="apercu" alt="Votre affiche">
+<p class="doux" style="margin-top:12px"><b id="lu-n" style="color:var(--ink)"></b> Touchez une ligne pour la corriger. Ce que je n'ai pas pu lire reste vide&nbsp;: je n'invente rien.</p>
+<div class="alerte cache" id="lu-doute"></div>
+<div class="card" id="lu-etab"></div>
+<div class="card" style="padding-top:4px;padding-bottom:4px"><ul class="lu" id="lu-liste"></ul></div>
+<div class="card cache" id="lu-premiere">
+<p class="sur" style="margin-top:0">Une seule fois</p>
+<label class="ch" for="f-nom">LE NOM DE VOTRE ÉTABLISSEMENT</label><input type="text" id="f-nom" maxlength="90" autocomplete="organization">
+<label class="ch" for="f-adr">SON ADRESSE (NUMÉRO ET RUE)</label><input type="text" id="f-adr" maxlength="120" autocomplete="street-address">
+<label class="ch" for="f-com">LA COMMUNE</label><input type="text" id="f-com" maxlength="60" autocomplete="address-level2">
+<label class="ch" for="f-contact">UN NUMÉRO OU UN MAIL, SI ON A UN DOUTE</label><input type="text" id="f-contact" maxlength="120" inputmode="email" autocomplete="email">
+<p class="doux" style="margin:6px 0 14px">Il sert seulement à vous joindre en cas de doute. Il n'est jamais affiché.</p>
+<label class="case"><input type="checkbox" id="f-accord"><span>C'est mon établissement, et j'autorise <span class="iri">Iri<span>S</span>cope</span> à afficher ces concerts et cette affiche.</span></label>
+</div>
+<div class="alerte cache" id="lu-erreur" role="alert"></div>
+<button class="gros" type="button" id="b-publier">C'est bon, publiez</button>
+<button class="discret" type="button" data-retour>Tout effacer</button>
+</section>
+
+<!-- 3. Merci -->
+<section id="e-merci" class="cache">
+<p class="sur">C'est parti</p>
+<h1 id="merci-t"></h1>
+<p id="merci-p"></p>
+<div class="card"><ul class="lu" id="merci-liste"></ul></div>
+<p class="sur">Le mois prochain, encore plus simple</p>
+<div class="card"><div class="etab"><div class="e">📌</div><div><b>Gardez cette page sur votre téléphone</b><span>Dans le menu de votre navigateur&nbsp;: «&nbsp;Ajouter à l'écran d'accueil&nbsp;». Ensuite&nbsp;: une icône, un toucher, une photo. <span class="iri">Iri<span>S</span>cope</span> vous reconnaît, sans rien redemander.</span></div></div></div>
+<button class="lien" type="button" id="b-suite">Voir mes concerts</button>
+</section>
+
+<!-- 4. Les fois suivantes -->
+<section id="e-retour" class="cache">
+<p class="sur" id="retour-bonjour"></p>
+<button class="gros" type="button" data-photo>📷 Envoyer une affiche</button>
+<p class="doux">Aucune question cette fois&nbsp;: <span class="iri">Iri<span>S</span>cope</span> vous reconnaît.</p>
+<button class="lien" type="button" id="b-texte2">Coller le texte de mon annonce</button>
+<p class="sur">Vos concerts annoncés</p>
+<div class="card" style="padding-top:4px;padding-bottom:4px"><ul class="lu" id="retour-liste"></ul><p class="doux cache" id="retour-vide" style="margin:12px 0">Aucun concert à venir pour l'instant.</p></div>
+<p class="doux" id="retour-note"></p>
+<button class="discret" type="button" id="b-partir">Ne plus paraître dans IriScope</button>
+</section>
+
+<!-- Fermé pour l'instant -->
+<section id="e-ferme" class="cache">
+<p class="sur">Bars et cafés-concerts</p>
+<h1>L'Espace bar ouvre très bientôt.</h1>
+<p>En attendant, envoyez-nous votre affiche par mail&nbsp;: <a href="mailto:contact@iriscope-app.fr" style="color:#fff;font-weight:900">contact@iriscope-app.fr</a></p>
+</section>
+
+<input type="file" id="fichier" accept="image/*" class="cache">
+</main>
+
+<div class="wrap">
+<footer><div><nav aria-label="Rubriques"><a href="/balades-cueillette/">Balades et cueillette</a><a href="/garde-alternee/">Garde alternée</a><a href="/infos-pratiques/">Infos pratiques</a><a href="/jardin/">Jardin</a><a href="/marees-peche/">Marées et pêche</a><a href="/meteo-vigilances/">Météo</a><a href="/recettes-menus/">Recettes et menus</a><a href="/sorties/">Sorties</a></nav><nav><a href="/">Accueil</a><a href="/professionnels/">Professionnels, mairies, associations</a><a href="/journal/">Où en est IriScope&nbsp;?</a><a href="/mentions-legales.html">Mentions légales et confidentialité</a><a href="mailto:contact@iriscope-app.fr">Contact</a></nav>© 2026 L'équipe <span class="iri">Iri<span>S</span>cope</span> · <span class="iri">Iri<span>S</span>cope</span> est en cours de développement et ses fonctions peuvent évoluer.</div></footer>
+</div>
+<script>
+(function(){
+'use strict';
+var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+var API=(local&&new URLSearchParams(location.search).get('api'))||'https://xbkfaeagnegjmtjbxtbi.supabase.co/functions/v1/espace-bar';
+var $=function(id){return document.getElementById(id)};
+var ecrans=['accueil','texte','attente','lu','merci','retour','ferme'];
+function voir(n){ecrans.forEach(function(e){$('e-'+e).classList.toggle('cache',e!==n)});window.scrollTo(0,0)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+// Le code de ce navigateur : il sert à reconnaître l'établissement les fois suivantes. Rien d'autre n'est gardé ici.
+var code='';try{code=localStorage.getItem('iri-bar')||''}catch(e){}
+function nouveauCode(){var a=new Uint8Array(24);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return(b%36).toString(36)}).join('')+Date.now().toString(36)}
+function garder(){try{localStorage.setItem('iri-bar',code)}catch(e){}}
+var bar=null,lu=null,img='';
+var MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+function jour(d){var x=new Date(d+'T12:00:00');return JOURS[x.getDay()]+' '+x.getDate()+(x.getDate()===1?'er':'')+' '+MOIS[x.getMonth()]}
+function heure(h){if(!h)return'';var m=/^(\d{1,2}):(\d{2})/.exec(h);return m?Number(m[1])+'h'+(m[2]==='00'?'':m[2]):h}
+function appel(o){o.code=code;return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){j.status=r.status;return j},function(){return{error:'upstream',status:r.status}})})}
+var ERR={quota:"Beaucoup d'affiches ont déjà été lues aujourd'hui depuis cette connexion. Réessayez demain, ou envoyez-la à contact@iriscope-app.fr.",cap:"La lecture des affiches fait une pause jusqu'au mois prochain. Envoyez la vôtre à contact@iriscope-app.fr, nous nous en occupons.",big:"Cette image est trop lourde. Essayez avec une capture d'écran.",upstream:"La lecture n'a pas abouti. Vérifiez votre connexion et réessayez dans un instant.",accord:"Cochez la case pour nous autoriser à afficher vos concerts.",lieu:"Indiquez le nom de votre établissement et sa commune.",contact:"Indiquez un numéro ou un mail, au cas où nous aurions un doute.",introuvable:"Nous ne retrouvons pas cette commune sur la carte. Vérifiez son nom.",envoi:"L'envoi n'a pas abouti. Réessayez dans un instant.",vide:"Il faut au moins un concert avec une date."};
+function dire(el,t){el.textContent=t;el.classList.toggle('cache',!t);if(t)el.scrollIntoView({block:'center'})}
+
+// --- L'image : réduite à 1280 px, en JPEG, avant l'envoi
+function reduire(f){return new Promise(function(ok,ko){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var q=[0.72,0.55,0.4],k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);for(var i=0;i<q.length;i++){var d=c.toDataURL('image/jpeg',q[i]);if(d.length<1350000||i===q.length-1)return ok(d)}};im.onerror=function(){URL.revokeObjectURL(u);ko(new Error('image'))};im.src=u})}
+function lire(o,quoi){$('attente-t').textContent=quoi;voir('attente');
+  appel(Object.assign({kind:'lire'},o)).then(function(j){
+    if(j.error==='locked')return voir('ferme');
+    if(j.error||!j.ok){retour();return alert(j.error?(ERR[j.error]||ERR.upstream):"Je n'ai pas trouvé de concert sur cette image"+(j.raison?' ('+j.raison+')':'')+". Essayez avec une photo plus nette, bien en face.")}
+    lu=j;montrerLu()}).catch(function(){retour();alert(ERR.upstream)})}
+$('fichier').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;$('attente-t').textContent='Je lis votre affiche…';voir('attente');reduire(f).then(function(d){img=d;lire({image:d},'Je lis votre affiche…')},function(){retour();alert("Cette image ne s'ouvre pas. Essayez avec une photo ou une capture d'écran.")})};
+Array.prototype.forEach.call(document.querySelectorAll('[data-photo]'),function(b){b.onclick=function(){$('fichier').click()}});
+$('b-texte').onclick=$('b-texte2').onclick=function(){voir('texte');$('texte').focus()};
+$('b-lire-texte').onclick=function(){var t=$('texte').value.trim();if(t.length<10)return $('texte').focus();img='';lire({text:t},'Je lis votre annonce…')};
+Array.prototype.forEach.call(document.querySelectorAll('[data-retour]'),function(b){b.onclick=function(){lu=null;img='';retour()}});
+function retour(){voir(bar?'retour':'accueil')}
+
+// --- Une ligne de concert
+function ligne(c,i,corrige){var quand=c.chaque?('chaque '+c.chaque):(c.debut?jour(c.debut):'date ?');
+  var h=c.heure?heure(c.heure):(corrige?'heure ?':'');
+  var sous=c.chaque?'revient chaque semaine':(!c.debut&&corrige?'Date non lue : à préciser':(!c.heure&&corrige?'Heure non lue : à préciser, ou laisser vide':''));
+  if(c.libre)sous=sous?('entrée libre · '+sous):'entrée libre';
+  var s='<li data-i="'+i+'"><button class="r" type="button"'+(corrige?' aria-expanded="false"':'')+'><span class="d">'+esc(quand)+(h?'<small'+(c.heure?'':' class="vide"')+'>'+esc(h)+'</small>':'')+'</span><span class="t">'+esc(c.titre)+(sous?'<small>'+esc(sous)+'</small>':'')+'</span><span class="c">'+(corrige?'›':'✕')+'</span></button>';
+  if(corrige)s+='<div class="ed"><label class="ch">LE GROUPE OU LA SOIRÉE</label><input type="text" maxlength="90" data-k="titre" value="'+esc(c.titre)+'">'+(c.chaque?'':'<div class="deux"><div><label class="ch">LA DATE</label><input type="date" data-k="debut" value="'+esc(c.debut)+'"></div><div><label class="ch">L\'HEURE</label><input type="time" data-k="heure" value="'+esc(c.heure)+'"></div></div>')+(c.chaque?'<label class="ch">L\'HEURE</label><input type="time" data-k="heure" value="'+esc(c.heure)+'">':'')+'<button class="discret" type="button" data-oter>Retirer cette ligne</button></div>';
+  return s+'</li>'}
+function montrerLu(){var l=lu.concerts,n=l.length;
+  $('lu-n').textContent=n+(n>1?' concerts.':' concert.');
+  $('apercu').classList.toggle('cache',!img);if(img)$('apercu').src=img;
+  dire($('lu-doute'),'');if(lu.doute){$('lu-doute').textContent=lu.doute;$('lu-doute').classList.remove('cache')}
+  $('lu-etab').classList.toggle('cache',!bar);
+  if(bar)$('lu-etab').innerHTML='<div class="etab"><div class="e">🎸</div><div><b>'+esc(bar.nom)+'</b><span>'+esc(bar.commune)+'</span></div></div>';
+  $('lu-premiere').classList.toggle('cache',!!bar);
+  if(!bar){if(!$('f-nom').value)$('f-nom').value=lu.lieu||'';if(!$('f-adr').value)$('f-adr').value=lu.adresse||'';if(!$('f-com').value)$('f-com').value=lu.commune||''}
+  $('lu-liste').innerHTML=l.map(function(c,i){return ligne(c,i,true)}).join('');
+  dire($('lu-erreur'),'');voir('lu')}
+$('lu-liste').addEventListener('click',function(e){var li=e.target.closest('li');if(!li)return;var i=Number(li.dataset.i);
+  if(e.target.closest('[data-oter]')){lu.concerts.splice(i,1);if(!lu.concerts.length){lu=null;return retour()}return montrerLu()}
+  if(e.target.closest('.r')){var o=li.classList.toggle('ouvert');li.querySelector('.r').setAttribute('aria-expanded',o);if(!o)montrerLuGardeOuvert()}});
+$('lu-liste').addEventListener('change',function(e){var li=e.target.closest('li'),k=e.target.dataset.k;if(!li||!k)return;lu.concerts[Number(li.dataset.i)][k]=e.target.value.trim()});
+function montrerLuGardeOuvert(){var y=window.scrollY;$('lu-liste').innerHTML=lu.concerts.map(function(c,i){return ligne(c,i,true)}).join('');window.scrollTo(0,y)}
+
+// --- « C'est bon, publiez »
+$('b-publier').onclick=function(){var b=this,er=$('lu-erreur');dire(er,'');
+  var l=lu.concerts.filter(function(c){return c.titre&&(c.debut||c.chaque)});
+  if(!l.length)return dire(er,ERR.vide);
+  var o={kind:'publier',concerts:l};
+  if(!bar){o.bar={nom:$('f-nom').value.trim(),adresse:$('f-adr').value.trim(),commune:$('f-com').value.trim(),contact:$('f-contact').value.trim()};o.accord=$('f-accord').checked;
+    if(!o.bar.nom||!o.bar.commune)return dire(er,ERR.lieu);if(o.bar.contact.length<6)return dire(er,ERR.contact);if(!o.accord)return dire(er,ERR.accord);
+    if(!code)code=nouveauCode()}
+  b.disabled=true;b.textContent='Envoi en cours…';
+  appel(o).then(function(j){b.disabled=false;b.textContent="C'est bon, publiez";
+    if(j.error==='locked')return voir('ferme');
+    if(j.error||!j.ok)return dire(er,ERR[j.error]||ERR.upstream);
+    garder();bar=j.bar;merci(j,lu.concerts.length-l.length)}).catch(function(){b.disabled=false;b.textContent="C'est bon, publiez";dire(er,ERR.upstream)})};
+function merci(j,sansDate){var n=j.publies;$('qui').textContent=bar.nom;
+  $('merci-t').textContent=n?('Merci, '+(n>1?'vos '+n+' dates sont notées':'votre concert est noté')+' !'):'Ces concerts étaient déjà notés.';
+  $('merci-p').textContent=(bar.verifie?"Ils paraissent dans IriScope dans l'heure.":"Pour cette première fois, nous jetons un œil avant la mise en ligne, en général dans la journée. Ensuite, vos affiches passent sans attente.")+(sansDate?' '+(sansDate>1?sansDate+' lignes sans date n\'ont pas été envoyées.':'Une ligne sans date n\'a pas été envoyée.'):'');
+  $('merci-liste').innerHTML=j.concerts.map(function(c,i){return ligne(c,i,false).replace('<span class="c">✕</span>','<span class="c"></span>')}).join('');
+  $('merci-liste').parentNode.classList.toggle('cache',!n);lu=null;img='';voir('merci')}
+$('b-suite').onclick=function(){etat()};
+
+// --- Les fois suivantes
+function montrerRetour(l){$('qui').textContent=bar.nom;$('retour-bonjour').textContent='Bonjour, '+bar.nom;
+  $('retour-liste').innerHTML=l.map(function(c,i){return ligne(c,i,false).replace('<li ','<li data-ev="'+esc(c.ev)+'" ')}).join('');
+  $('retour-vide').classList.toggle('cache',!!l.length);
+  $('retour-note').textContent=l.length?'La croix annule une date.'+(bar.verifie?'':' Vos premiers concerts sont en cours de vérification.'):'';
+  voir('retour')}
+$('retour-liste').addEventListener('click',function(e){var li=e.target.closest('li');if(!li||!e.target.closest('.r'))return;
+  if(!confirm('Annuler « '+li.querySelector('.t').firstChild.textContent+' » ? La date sera retirée d\'IriScope.'))return;
+  appel({kind:'retirer',ev:li.dataset.ev}).then(function(){etat()},function(){alert(ERR.upstream)})});
+$('b-partir').onclick=function(){if(!confirm('Retirer votre établissement et tous ses concerts d\'IriScope ?'))return;
+  appel({kind:'retirer',tout:true}).then(function(j){if(j.error)return alert(ERR.upstream);bar=null;code='';try{localStorage.removeItem('iri-bar')}catch(e){}$('qui').textContent='Bars et cafés-concerts';voir('accueil')},function(){alert(ERR.upstream)})};
+function etat(){if(!code){voir('accueil');return}
+  appel({kind:'etat'}).then(function(j){if(j.error==='locked')return voir('ferme');if(j.bar){bar=j.bar;montrerRetour(j.concerts||[])}else{bar=null;voir('accueil')}},function(){voir('accueil')})}
+if(code)etat();else{voir('accueil');appel({kind:'etat'}).then(function(j){if(j.error==='locked')voir('ferme')},function(){})}
+})();
+</script>
+</body></html>
