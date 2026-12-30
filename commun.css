@@ -4,6 +4,7 @@
 footer{border-top:1px solid var(--line,#2f3d75);padding:22px 0 40px;color:var(--muted,#b3bcd4);font-size:14.5px}
 footer nav{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 6px}
 footer a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:800;color:inherit}
+footer nav.reseaux{gap:0 14px;margin:6px 0 10px}footer nav.reseaux a{min-width:44px;justify-content:center}footer nav.reseaux svg{display:block}
 footer .ver{margin:8px 0 0}footer .ver a{display:inline;min-height:0}
 /* Boutons et pilules de navigation : 44 de haut au moins. */
 .back,.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
