@@ -22,7 +22,7 @@ ol{margin:0 0 14px;padding-left:24px}li{margin:6px 0}
 <h1>Mise à jour d'<span class="iri">Iri<span>S</span>cope</span></h1>
 <p class="c">Le téléchargement démarre tout seul. S'il ne démarre pas, touche le bouton.</p>
 <a class="btn" id="dl" href="https://github.com/Hfoury/iriscope/releases/latest/download/iriscope.apk">Télécharger la mise à jour</a>
-<ol><li>Attends la fin du téléchargement (environ 40 Mo).</li><li>Touche «&nbsp;Ouvrir&nbsp;», ou retrouve le fichier dans tes téléchargements.</li><li>Accepte l'installation. Tes réglages sont conservés.</li></ol>
+<ol><li>Attends la fin du téléchargement (environ <span id="mo">80</span>&nbsp;Mo).</li><li>Touche «&nbsp;Ouvrir&nbsp;», ou retrouve le fichier dans tes téléchargements.</li><li>Accepte l'installation. Tes réglages sont conservés.</li></ol>
 <p class="note">Si le téléphone demande d'autoriser l'installation depuis ce navigateur, accepte&nbsp;: c'est normal hors de Google Play. Tu peux ensuite fermer cet onglet.</p>
 </main>
 <script>
@@ -31,6 +31,8 @@ ol{margin:0 0 14px;padding-left:24px}li{margin:6px 0}
 var apk='https://github.com/Hfoury/iriscope/releases/latest/download/iriscope.apk',a=document.getElementById('dl');
 var v=(/[?&]v=(\d+\.\d+\.\d+)(?:&|$)/.exec(location.search)||[])[1];
 if(v){apk='https://github.com/Hfoury/iriscope/releases/download/v'+v+'/Iriscope-'+v+'.apk';a.href=apk;}
+/* Le poids affiché suit le vrai fichier (2 janv. 2027) : lu sur la version publiée ; sans réponse, le texte de départ reste. */
+fetch('https://api.github.com/repos/Hfoury/iriscope/releases/'+(v?'tags/v'+v:'latest')).then(function(r){return r.json();}).then(function(r){var f=(r.assets||[]).filter(function(x){return /\.apk$/.test(x.name);})[0];if(f&&f.size>1e6)document.getElementById('mo').textContent=Math.round(f.size/1e6);}).catch(function(){});
 setTimeout(function(){location.href=apk;},600);
 })();
 </script>
