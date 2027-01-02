@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton trajet, prêt pour ton GPS</title>
+<meta name="description" content="Un proche t'a préparé un trajet avec ses étapes. Ouvre-le dans Waze, Google Maps, Plans ou le GPS de ta voiture, sans rien installer.">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#14286B">
+<link rel="canonical" href="https://iriscope-app.fr/trajet/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="IriScope">
+<meta property="og:url" content="https://iriscope-app.fr/trajet/">
+<meta property="og:title" content="Ton trajet, prêt pour ton GPS">
+<meta property="og:description" content="Départ, étapes, arrivée : ouvre-le dans Waze, Google Maps, Plans ou ta voiture, sans rien installer.">
+<meta property="og:image" content="https://iriscope-app.fr/img/apercu-logo-2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo IriScope">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:600 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101a40;color:#e8ecf5;font:600 17px/1.45 Nunito,system-ui,sans-serif}
+.bar{height:5px;background:linear-gradient(90deg,#E5484D,#F76B15,#F5BE00,#30A46C,#0D8BE6,#4C3FD6)}
+main{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+.logo{display:block;height:44px;margin:0 auto 14px}h1{font-size:25px;line-height:1.2;font-weight:900;text-align:center;margin:0 0 6px;color:#fff;text-wrap:balance}
+.sous{text-align:center;color:#b3bcd4;margin:0 0 18px;text-wrap:balance}
+.carte{background:#1a2656;border-radius:20px;padding:4px 16px}
+.pt{padding:14px 0;border-top:1px solid #34417a}.pt:first-child{border-top:0}
+.l{color:#b3bcd4;font-size:15px}.n{font-size:19px;font-weight:900;color:#fff;overflow-wrap:break-word}.a{font-size:16px;color:#d5dbec;overflow-wrap:break-word}
+.li{display:grid;grid-template-columns:32px 1fr;column-gap:8px}.e{font-size:22px;line-height:1.3}
+.b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+button,a.btn{font:900 17px/1.2 Nunito,system-ui,sans-serif;min-height:48px;border-radius:999px;padding:8px 14px;border:0;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.w{background:#F58426;color:#152A38}.c{background:transparent;color:#fff;border:2px solid #7d8bc4}
+h2{font-size:19px;font-weight:900;color:#fff;margin:26px 0 4px}p{margin:4px 0 10px}.note{color:#b3bcd4;font-size:16px}
+.gros,a.gros{background:#fff;color:#14286B;width:100%;margin-top:10px;min-height:54px}.doux,a.btn.doux{background:transparent;color:#fff;border:2px solid #7d8bc4;width:100%;margin-top:10px;min-height:54px}
+button:focus-visible,a:focus-visible{outline:3px solid #F5BE00;outline-offset:2px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="bar"></div>
+<main>
+<img class="logo" src="/img/logo-fonce.svg" alt="IriScope" width="168" height="44">
+<div id="ok" hidden>
+<h1 id="titre"></h1>
+<p class="sous">Choisis ton GPS.<br>Il n'y a rien à installer.</p>
+<h2>Tout le trajet d'un coup</h2>
+<a class="btn gros" id="plans" hidden>Plans (iPhone)</a>
+<a class="btn gros" id="google">Google Maps</a>
+<p class="note" id="limite" hidden></p>
+<h2>Waze : un arrêt après l'autre</h2>
+<p class="note">Touche le premier arrêt. Une fois sur place, reviens ici et touche le suivant.</p>
+<div class="carte" id="pts"></div>
+<h2>Le GPS de ta voiture</h2>
+<p class="note">Copie l'adresse de chaque arrêt, ou dicte-la. Si ton GPS lit les fichiers GPX (Garmin, TomTom), prends le fichier du trajet.</p>
+<button class="doux" id="gpx" type="button">Télécharger le fichier GPX</button>
+<h2>Tu as IriScope ?</h2>
+<p class="note">Il faut la version 1.05.83 ou une plus récente.</p>
+<a class="btn doux" id="appli">Ouvrir le trajet dans IriScope</a>
+<p class="note" id="sans" hidden>Rien ne s'ouvre ? IriScope n'est pas sur ce téléphone. Tu peux utiliser les boutons du haut, ou <a href="/commencer/" style="color:#fff">découvrir IriScope</a>.</p>
+<p class="note" style="margin-top:24px">Ce trajet est écrit dans le lien lui-même. IriScope ne le reçoit pas et n'en garde rien.</p>
+</div>
+<div id="ko" hidden><h1>Ce lien est incomplet</h1><p class="sous">Demande à la personne de te renvoyer le trajet.</p><a class="btn gros" href="/">Découvrir IriScope</a></div>
+<noscript><p class="sous">Active JavaScript dans ton navigateur pour voir le trajet.</p></noscript>
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},net=function(s){try{return decodeURIComponent(String(s||'').replace(/\+/g,' ')).replace(/\s+/g,' ').trim().slice(0,70)}catch(e){return ''}};
+  var code=location.hash.slice(1),pts=code.split('~').map(function(x){var p=x.split('_');return {lat:Number(p[0]),lon:Number(p[1]),n:net(p[2])||'Étape',a:net(p[3])}});
+  var bon=code&&pts.length>1&&pts.length<11&&pts.every(function(p){return isFinite(p.lat)&&isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180});
+  if(!bon){$('ko').hidden=false;return}
+  $('ok').hidden=false;
+  var d=pts.length-1,c=function(p){return p.lat+','+p.lon},iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),android=/Android/.test(navigator.userAgent);
+  $('titre').textContent=pts[0].n+' → '+pts[d].n;
+  $('google').href='https://www.google.com/maps/dir/?api=1&origin='+c(pts[0])+'&destination='+c(pts[d])+(d>1?'&waypoints='+encodeURIComponent(pts.slice(1,d).map(c).join('|')):'')+'&travelmode=driving';
+  if(d>4){$('limite').hidden=false;$('limite').textContent="Avec l'application Google Maps, toutes les étapes sont reprises. Sans elle, Google s'arrête à trois étapes."}
+  if(iOS){$('plans').hidden=false;$('plans').href='https://maps.apple.com/directions?source='+c(pts[0])+'&destination='+c(pts[d])+pts.slice(1,d).map(function(p){return '&waypoint='+c(p)}).join('')+'&mode=driving'}
+  var el=function(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x)e.textContent=x;return e};
+  pts.forEach(function(p,i){
+    var b=el('div','pt'),li=el('div','li'),tx=el('div');li.appendChild(el('div','e',i===0?'🚗':i===d?'🏁':'📍'));
+    tx.appendChild(el('div','l',i===0?'Départ':i===d?'Arrivée':d>2?'Étape '+i:'Étape'));tx.appendChild(el('div','n',p.n));if(p.a)tx.appendChild(el('div','a',p.a));li.appendChild(tx);b.appendChild(li);
+    if(i>0){var g=el('div','b'),w=el('a','btn w','Waze'),cp=el('button','c',"Copier l'adresse");w.href='https://waze.com/ul?ll='+c(p)+'&navigate=yes';w.setAttribute('aria-label','Aller à '+p.n+' avec Waze');cp.type='button';
+      cp.onclick=function(){var t=p.a||p.n,fin=function(o){cp.textContent=o?'Copié ✓':t;setTimeout(function(){cp.textContent="Copier l'adresse"},2500)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){fin(true)},function(){fin(false)});else fin(false)};
+      g.appendChild(w);g.appendChild(cp);b.appendChild(g)}
+    $('pts').appendChild(b)});
+  var x=function(s){return s.replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};
+  $('gpx').onclick=function(){var t='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="IriScope" xmlns="http://www.topografix.com/GPX/1/1">\n<rte><name>'+x($('titre').textContent)+'</name>\n'+pts.map(function(p){return '<rtept lat="'+p.lat+'" lon="'+p.lon+'"><name>'+x(p.n)+'</name></rtept>'}).join('\n')+'\n</rte>\n</gpx>\n';
+    var a=el('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/gpx+xml'}));a.download='trajet-iriscope.gpx';document.body.appendChild(a);a.click();a.remove()};
+  $('appli').href=android?'veillelocale://trajet-'+code:'https://hfoury.github.io/iriscope/#trajet-'+code;
+  $('appli').onclick=function(){if(android)setTimeout(function(){if(!document.hidden)$('sans').hidden=false},1500)};
+  addEventListener('hashchange',function(){location.reload()});
+})();
+</script>
+</body></html>
