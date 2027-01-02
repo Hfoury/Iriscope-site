@@ -62,9 +62,42 @@ button:focus-visible,a:focus-visible{outline:3px solid #F5BE00;outline-offset:2p
 </main>
 <script>
 (function(){
+/* debut */
+function tripCodec() {
+  var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', T = ' eaéinrstuoldcmèpvhgbfqyjxzkwêâîôçàûùëï-\u2019.,!?:\u00a0\'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZÉÈ()/&', W = [90, 95, 50, 14, 45, 45, 45, 42, 40, 38, 36, 32, 24, 20, 20, 5, 18, 9, 9, 9, 8, 6, 5, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 2, 1, 1, 1, 1, 16, 6, 5, 6, 3, 1, 1, 3, 2, 8, 8, 6, 5, 5, 5, 4, 4, 4, 4, 5, 6, 7, 5, 3, 3, 3, 3, 2, 3, 1, 8, 5, 3, 2, 6, 1, 7, 8, 5, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+  // deux signes de plus : fin du texte, et lettre hors de la table (21 bits)
+  var S = T.split('').concat(['fin', 'hors']), n = S.map(function (s, i) { return { w: s === 'fin' ? 70 : s === 'hors' ? 1 : W[i] || 1, o: i, s: s }; }), o = n.length, C = {};
+  while (n.length > 1) { n.sort(function (a, b) { return a.w - b.w || a.o - b.o; }); var x = n.shift(), y = n.shift(); n.push({ w: x.w + y.w, o: o++, g: x, d: y }); }
+  var R = n[0]; (function f(q, c) { if (q.s) C[q.s] = c; else { f(q.g, c + '0'); f(q.d, c + '1'); } })(R, '');
+  var bin = function (v, l) { var s = v.toString(2); while (s.length < l) s = '0' + s; return s; };
+  var somme = function (b) { var h = 7; for (var i = 0; i < b.length; i++) h = (h * 31 + (b[i] === '1' ? 3 : 1)) % 1021; return h; };
+  var ecrit = function (t) { return Array.from(t || '').map(function (c) { return c.length === 1 && T.indexOf(c) >= 0 ? C[c] : C.hors + bin(c.codePointAt(0), 21); }).join('') + C.fin; };
+  return {
+    // pts : [{lat, lon, n, a}] ; mot vide = le mot proposé
+    enc: function (pts, mot) {
+      var b = bin(pts.length, 4) + pts.map(function (p) { return bin(Math.round((+p.lat + 90) * 1e5), 25) + bin(Math.round((+p.lon + 180) * 1e5), 26) + ecrit(p.n) + ecrit(p.a); }).join('') + ecrit(mot);
+      b += bin(somme(b), 10); while (b.length % 6) b += '0';
+      var r = 'z'; for (var i = 0; i < b.length; i += 6) r += A[parseInt(b.substr(i, 6), 2)];
+      return /[-_]$/.test(r) ? r + 'A' : r; // certaines messageries laissent un tiret final hors du lien
+    },
+    dec: function (c) {
+      try {
+        if (!/^z[\w-]{20,}$/.test(c)) return null;
+        var b = c.slice(1).split('').map(function (k) { return bin(A.indexOf(k), 6); }).join(''), i = 0;
+        var nb = function (l) { var s = b.substr(i, l); if (s.length < l) throw 0; i += l; return parseInt(s, 2); };
+        var lit = function () { var t = ''; for (;;) { var q = R; while (!q.s) q = nb(1) ? q.d : q.g; if (q.s === 'fin') return t; t += q.s === 'hors' ? String.fromCodePoint(nb(21)) : q.s; } };
+        var k = nb(4), pts = []; while (pts.length < k) { var la = nb(25) / 1e5 - 90, lo = nb(26) / 1e5 - 180; pts.push({ lat: Math.round(la * 1e5) / 1e5, lon: Math.round(lo * 1e5) / 1e5, n: lit(), a: lit() }); }
+        var mot = lit(), fin = i; if (nb(10) !== somme(b.slice(0, fin))) return null;
+        return { pts: pts, mot: mot };
+      } catch (e) { return null; }
+    }
+  };
+}
+/* fin */
   var $=function(i){return document.getElementById(i)},net=function(s){try{return decodeURIComponent(String(s||'').replace(/\+/g,' ')).replace(/\s+/g,' ').trim().slice(0,70)}catch(e){return ''}};
   var h=location.hash.slice(1).split('&m='),code=h[0].split('&')[0],mot='';try{mot=Array.from(decodeURIComponent(String(h[1]||'').replace(/\+/g,' ')).replace(/\s+/g,' ').trim()).slice(0,200).join('').replace(/ ([!?:;»])/g,'\u00a0$1')}catch(e){}
   var pts=code.split('~').map(function(x){var p=x.split('_');return {lat:Number(p[0]),lon:Number(p[1]),n:net(p[2])||'Étape',a:net(p[3])}});
+  if(/^z/.test(code)){var z=tripCodec().dec(code);pts=z?z.pts.map(function(p){return {lat:p.lat,lon:p.lon,n:p.n||'Étape',a:p.a}}):[];if(z){mot=z.mot||'Je t’ai préparé ce trajet. Bonne route\u00a0!';var long=function(s){return encodeURIComponent(s).replace(/%20/g,'+').replace(/[_~]/g,' ')};code=pts.map(function(p){return [p.lat.toFixed(5),p.lon.toFixed(5),long(p.n)].concat(p.a?[long(p.a)]:[]).join('_')}).join('~')}}
   var bon=code&&pts.length>1&&pts.length<11&&pts.every(function(p){return isFinite(p.lat)&&isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180});
   if(!bon){$('ko').hidden=false;return}
   $('ok').hidden=false;
