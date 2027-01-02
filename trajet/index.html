@@ -36,6 +36,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #F5BE00;outline-offset:2p
 <div id="ok" hidden>
 <h1 id="titre"></h1>
 <p class="sous">Choisis ton GPS.<br>Il n'y a rien à installer.</p>
+<button class="doux" id="dire" type="button" hidden></button>
+<p class="note" id="muet" role="status" hidden>Ton téléphone n'a pas pu lire à voix haute. Monte le son, ou ouvre cette page dans Chrome ou Safari.</p>
 <h2>Tout le trajet d'un coup</h2>
 <a class="btn gros" id="plans" hidden>Plans (iPhone)</a>
 <a class="btn gros" id="google">Google Maps</a>
@@ -80,6 +82,24 @@ button:focus-visible,a:focus-visible{outline:3px solid #F5BE00;outline-offset:2p
     var a=el('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/gpx+xml'}));a.download='trajet-iriscope.gpx';document.body.appendChild(a);a.click();a.remove()};
   $('appli').href=android?'veillelocale://trajet-'+code:'https://hfoury.github.io/iriscope/#trajet-'+code;
   $('appli').onclick=function(){if(android)setTimeout(function(){if(!document.hidden)$('sans').hidden=false},1500)};
+  // Écouter : la voix du téléphone, phrase par phrase (une longue lecture d'un bloc s'arrête seule sur certains téléphones).
+  var S=window.speechSynthesis;
+  if(S&&window.SpeechSynthesisUtterance){
+    var bt=$('dire'),tour=0,garde=[],lit=function(o){bt.innerHTML=o?'<span aria-hidden="true">⏹️&nbsp;</span>Arrêter':'<span aria-hidden="true">🔊&nbsp;</span>Écouter les explications'},stop=function(){tour++;S.cancel();lit(false)};
+    var arr=pts.slice(1,d),dit=function(p){return p.n+(p.a?', '+p.a:'')+'.'};
+    var ph=['Voici ton trajet, de '+pts[0].n+' à '+pts[d].n+'.'];
+    if(arr.length===1)ph.push('Il y a un arrêt en chemin : '+dit(arr[0]));
+    if(arr.length>1){ph.push('Il y a '+arr.length+' arrêts en chemin.');arr.forEach(function(p,i){ph.push('Arrêt '+(i+1)+' : '+dit(p))})}
+    ph.push(iOS?'Pour partir, touche un des boutons blancs : Plans, ou Google Maps.':'Pour partir, touche le bouton blanc, Google Maps.','Tout le trajet s\'ouvre'+(arr.length?', avec '+(arr.length>1?'ses arrêts':'son arrêt'):'')+'. Ensuite, touche Démarrer.','Tu préfères Waze ? Descends un peu et touche le bouton orange '+(arr.length?'du premier arrêt. Une fois sur place, reviens sur cette page et touche le suivant.':'de l\'arrivée.'),'Pendant la route, c\'est ton GPS qui te guide à voix haute. Bonne route !');
+    bt.hidden=false;lit(false);
+    bt.onclick=function(){
+      if(garde.length){garde=[];stop();return}
+      $('muet').hidden=true;S.cancel();var t=++tour,parle=false,fr=S.getVoices().filter(function(v){return /^fr[-_]FR/i.test(v.lang)}),v=fr.filter(function(v){return v.localService})[0]||fr[0];
+      var fini=function(rate){if(t!==tour)return;garde=[];stop();if(rate)$('muet').hidden=false};
+      garde=ph.map(function(x,i){var u=new SpeechSynthesisUtterance(x);u.lang='fr-FR';if(v)u.voice=v;u.rate=.92;u.onstart=function(){parle=true};u.onerror=function(){fini(!parle)};if(i===ph.length-1)u.onend=function(){fini(false)};return u});
+      lit(true);garde.forEach(function(u){S.speak(u)});setTimeout(function(){if(!parle)fini(true)},5000)};
+    addEventListener('pagehide',function(){garde=[];stop()});document.addEventListener('visibilitychange',function(){if(document.hidden&&garde.length){garde=[];stop()}});
+  }
   addEventListener('hashchange',function(){location.reload()});
 })();
 </script>
